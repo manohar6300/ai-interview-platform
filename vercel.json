@@ -42,10 +42,6 @@
         }
       ]
     }
-  ],
-  "env": {
-    "FIREBASE_SERVICE_ACCOUNT": "@firebase_service_account",
-    "SUPER_ADMIN_SECRET": "@super_admin_secret",
-    "FRONTEND_URL": "@frontend_url"
-  }
+  ]
 }
+  
