@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewAI HR — Reports & Analytics</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#050712;
+    --bg2:#0a0d1d;
+    --panel:rgba(15,18,40,.78);
+    --panel2:rgba(19,23,50,.9);
+    --border:rgba(255,255,255,.09);
+    --purple:#8b5cf6;
+    --violet:#a855f7;
+    --pink:#ec4899;
+    --blue:#38bdf8;
+    --cyan:#22d3ee;
+    --green:#34d399;
+    --yellow:#fbbf24;
+    --red:#fb7185;
+    --white:#f8fafc;
+    --muted:#8f98b8;
+    --font:'Inter',sans-serif;
+    --head:'Syne',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(124,58,237,.18),transparent 30%),
+        radial-gradient(circle at 85% 25%,rgba(236,72,153,.12),transparent 30%),
+        radial-gradient(circle at 50% 100%,rgba(37,99,235,.12),transparent 35%),
+        var(--bg);
+    color:var(--white);
+    font-family:var(--font);
+}
+
+button,a{font:inherit;}
+button{cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.layout{min-height:100vh;}
+
+.sidebar{
+    position:fixed;left:0;top:0;bottom:0;width:260px;
+    padding:24px 16px;
+    background:rgba(5,7,18,.92);
+    border-right:1px solid var(--border);
+    backdrop-filter:blur(25px);z-index:100;
+    display:flex;flex-direction:column;
+}
+
+.logo{display:flex;align-items:center;gap:11px;padding:4px 8px 20px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.logo-icon{width:39px;height:39px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 0 25px rgba(139,92,246,.45);font-size:20px;}
+.logo-title{font-family:var(--head);font-size:17px;font-weight:800;}
+.logo-sub{font-size:8px;letter-spacing:2px;color:#b794f4;margin-top:2px;}
+
+.section-label{color:#626b8b;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:15px 12px 7px;}
+
+.nav{display:flex;flex-direction:column;gap:4px;}
+.nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#9299b6;font-size:13px;transition:.2s;border:1px solid transparent;}
+.nav a:hover{color:white;background:rgba(255,255,255,.05);transform:translateX(2px);}
+.nav a.active{color:#ddd0ff;background:linear-gradient(90deg,rgba(124,58,237,.27),rgba(124,58,237,.06));border:1px solid rgba(139,92,246,.25);}
+.nav-icon{width:20px;text-align:center;font-size:16px;}
+
+.profile{margin-top:auto;border-top:1px solid var(--border);padding-top:15px;}
+.profile-box{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.025);}
+.avatar{width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#ec4899);font-weight:800;}
+.profile-name{font-size:12px;font-weight:700;}
+.profile-role{color:#727b99;font-size:10px;margin-top:2px;}
+
+.main{margin-left:260px;padding:30px;max-width:1600px;}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px;}
+.welcome h1{font-family:var(--head);font-size:28px;font-weight:800;}
+.gradient{background:linear-gradient(90deg,#c084fc,#f472b6,#60a5fa);-webkit-background-clip:text;color:transparent;}
+.welcome p{margin-top:6px;color:var(--muted);font-size:13px;}
+
+.top-actions{display:flex;align-items:center;gap:12px;}
+
+.date-range-picker{
+    display:flex;align-items:center;gap:8px;
+}
+.date-range-picker select{
+    height:40px;padding:0 12px;border:1px solid rgba(139,92,246,0.22);border-radius:10px;
+    background:rgba(16,19,42,0.85);color:white;font-size:13px;
+}
+.date-range-picker select:focus{border-color:#a855f7;outline:none;box-shadow:0 0 0 3px rgba(139,92,246,0.12);}
+
+.primary-btn{border:0;color:white;padding:12px 19px;border-radius:12px;font-weight:800;background:linear-gradient(105deg,#7c3aed,#a855f7,#ec4899);box-shadow:0 0 25px rgba(139,92,246,.35);transition:.2s;}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 35px rgba(139,92,246,.5);}
+.secondary-btn{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:white;border-radius:11px;padding:11px 17px;font-weight:700;transition:.2s;}
+.secondary-btn:hover{background:rgba(255,255,255,.08);}
+
+/* =====================================================
+   REPORT TABS
+===================================================== */
+
+.report-tabs{
+    display:flex;gap:8px;margin-bottom:24px;border-bottom:1px solid var(--border);
+    padding-bottom:8px;
+}
+
+.report-tab{
+    padding:12px 20px;font-size:12px;font-weight:700;color:var(--muted);
+    cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.2s;
+    border-radius:8px 8px 0 0;
+    background:rgba(255,255,255,.02);
+}
+.report-tab:hover{color:var(--white);background:rgba(139,92,246,.1);}
+.report-tab.active{color:var(--violet);border-bottom-color:var(--violet);background:rgba(139,92,246,.15);}
+
+/* =====================================================
+   STATS ROW
+===================================================== */
+
+.report-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px;}
+.r-stat{padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--panel);text-align:center;transition:transform .2s;}
+.r-stat:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.3);}
+.r-stat-icon{font-size:22px;margin-bottom:8px;}
+.r-stat-value{font-family:var(--head);font-size:28px;font-weight:800;}
+.r-stat-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;}
+.r-stat-trend{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;margin-top:6px;}
+.r-stat-trend.positive{color:var(--green);}
+.r-stat-trend.negative{color:var(--red);}
+
+/* =====================================================
+   CHART CARDS
+===================================================== */
+
+.chart-row{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:18px;}
+.chart-card{
+    border:1px solid var(--border);border-radius:16px;background:var(--panel);
+    padding:20px;min-height:350px;
+}
+.chart-card.full-width{grid-column:1/-1;}
+
+.chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.chart-title{font-family:var(--head);font-size:16px;}
+.chart-actions{display:flex;gap:8px;}
+.chart-action-btn{padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted);transition:.2s;}
+.chart-action-btn:hover{border-color:var(--violet);color:var(--violet);}
+
+.chart-container{height:280px;position:relative;}
+.chart-placeholder{
+    height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#69728f;background:rgba(255,255,255,.02);border:1px dashed rgba(139,92,246,.2);
+    border-radius:14px;padding:24px;text-align:center;
+}
+.chart-placeholder svg{width:60px;height:60px;margin-bottom:12px;opacity:0.5;}
+
+/* =====================================================
+   FUNNEL CHART
+===================================================== */
+
+.funnel-container{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:100%;padding:20px;}
+.funnel-stage{display:flex;flex-direction:column;align-items:center;transition:all .3s;}
+.funnel-bar{width:100%;background:linear-gradient(135deg,#7c3aed,#a855f7);border-radius:8px 8px 0 0;min-height:20px;position:relative;transition:height .5s ease;}
+.funnel-bar:hover{filter:brightness(1.2);}
+.funnel-label{font-size:10px;color:var(--muted);text-align:center;margin-top:8px;white-space:nowrap;}
+.funnel-value{font-family:var(--head);font-size:14px;font-weight:800;color:var(--violet);margin-top:2px;}
+.funnel-percent{font-size:9px;color:var(--green);margin-top:2px;}
+
+/* =====================================================
+   TABLE REPORTS
+===================================================== */
+
+.table-report{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--panel);}
+.table-report table{width:100%;border-collapse:collapse;}
+.table-report th,.table-report td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.04);}
+.table-report th{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);background:rgba(255,255,255,.02);position:sticky;top:0;}
+.table-report tbody tr:hover{background:rgba(139,92,246,.03);}
+
+/* =====================================================
+   INTERVIEWER WORKLOAD
+===================================================== */
+
+.workload-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.workload-card{border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:20px;transition:transform .2s;}
+.workload-card:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.3);}
+.workload-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.workload-name{font-weight:700;font-size:14px;}
+.workload-count{font-family:var(--head);font-size:20px;font-weight:800;color:var(--violet);}
+.workload-bars{display:flex;flex-direction:column;gap:10px;}
+.workload-bar-row{display:flex;align-items:center;gap:10px;}
+.workload-bar-label{width:80px;font-size:11px;color:var(--muted);}
+.workload-bar-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.workload-bar-fill{height:100%;border-radius:4px;transition:width .5s ease;}
+.workload-bar-value{width:40px;text-align:right;font-size:11px;font-weight:700;color:var(--violet);}
+
+/* =====================================================
+   EXPORT MODAL
+===================================================== */
+
+.modal-overlay{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;visibility:hidden;transition:.3s;
+}
+.modal-overlay.open{opacity:1;visibility:visible;}
+.modal{width:100%;max-width:500px;
+    border:1px solid rgba(168,85,247,.3);border-radius:20px;
+    background:linear-gradient(145deg,rgba(6,9,25,.95),rgba(14,12,35,.93));
+    box-shadow:0 25px 90px rgba(0,0,0,.58),0 0 55px rgba(139,92,246,.18);
+    transform:translateY(20px);transition:.3s;
+}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);}
+.modal-title{font-family:var(--head);font-size:20px;}
+.modal-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.2s;}
+.modal-close:hover{border-color:var(--red);color:var(--red);}
+.modal-body{padding:24px;}
+.modal-footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--border);}
+
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;margin-bottom:6px;color:#9da5c5;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.form-group select{width:100%;height:44px;padding:0 12px;border:1px solid rgba(139,92,246,0.2);border-radius:10px;background:rgba(16,19,42,0.85);color:white;font-size:13px;}
+.form-group select:focus{border-color:#a855f7;outline:none;box-shadow:0 0 0 2px rgba(139,92,246,0.15);}
+
+.export-options{display:flex;flex-direction:column;gap:12px;}
+.export-option{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02);cursor:pointer;transition:.2s;}
+.export-option:hover{border-color:rgba(139,92,246,.3);background:rgba(139,92,246,.05);}
+.export-option input{width:18px;height:18px;accent-color:var(--violet);}
+.export-option-info{flex:1;}
+.export-option-title{font-weight:700;font-size:13px;}
+.export-option-desc{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+#toast{position:fixed;top:22px;left:50%;transform:translate(-50%,-100px);padding:12px 20px;border-radius:12px;background:rgba(15,18,40,.95);border:1px solid rgba(139,92,246,.35);box-shadow:0 15px 40px rgba(0,0,0,.4);font-size:12px;font-weight:700;z-index:9999;opacity:0;transition:.35s;}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#toast.error{border-color:#fb7185;}
+#toast.success{border-color:#34d399;}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+.mobile-button{display:none;}
+@media(max-width:1200px){
+    .report-stats{grid-template-columns:repeat(3,1fr);}
+    .chart-row{grid-template-columns:1fr;}
+    .chart-card.full-width{grid-column:auto;}
+}
+@media(max-width:900px){
+    .sidebar{transform:translateX(-100%);transition:.3s;}
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;padding:20px;}
+    .mobile-button{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.04);color:white;}
+    .topbar{align-items:flex-start;flex-wrap:wrap;}
+    .date-range-picker{width:100%;justify-content:space-between;}
+    .report-tabs{overflow-x:auto;padding-bottom:4px;}
+    .report-tab{white-space:nowrap;}
+}
+@media(max-width:600px){
+    .main{padding:15px;}
+    .report-stats{grid-template-columns:1fr 1fr;}
+    .r-stat{padding:14px;}
+    .r-stat-value{font-size:22px;}
+    .workload-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<div class="layout">
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <div>
+            <div class="logo-title">InterviewAI</div>
+            <div class="logo-sub">HR PORTAL</div>
+        </div>
+    </div>
+
+    <div class="section-label">Workspace</div>
+    <nav class="nav">
+        <a href="hr-dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+        <a href="hr-candidates.html"><span class="nav-icon">👥</span>Candidates</a>
+        <a href="hr-jobs.html"><span class="nav-icon">💼</span>Job Openings</a>
+        <a href="hr-schedule.html"><span class="nav-icon">📅</span>Interview Schedule</a>
+        <a href="hr-interview-room.html"><span class="nav-icon">🎙️</span>Interview Room</a>
+        <a href="hr-evaluations.html"><span class="nav-icon">📝</span>Evaluations</a>
+        <a href="hr-reports.html" class="active"><span class="nav-icon">📈</span>Reports</a>
+    </nav>
+
+    <div class="section-label">Account</div>
+    <nav class="nav">
+        <a href="hr-settings.html"><span class="nav-icon">⚙️</span>Settings</a>
+    </nav>
+
+    <div class="profile">
+        <div class="profile-box">
+            <div class="avatar" id="hr-avatar">H</div>
+            <div>
+                <div class="profile-name" id="hr-user-name">HR User</div>
+                <div class="profile-role" id="hr-user-role">Recruiter</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+    <div class="topbar">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+            <button class="mobile-button" onclick="toggleSidebar()">☰</button>
+            <div class="welcome">
+                <h1>Reports & <span class="gradient">Analytics</span></h1>
+                <p>Deep insights into your recruitment performance</p>
+            </div>
+        </div>
+        <div class="top-actions">
+            <div class="date-range-picker">
+                <select id="dateRange" onchange="loadReports()">
+                    <option value="7d">Last 7 days</option>
+                    <option value="30d" selected>Last 30 days</option>
+                    <option value="90d">Last 90 days</option>
+                    <option value="6m">Last 6 months</option>
+                    <option value="1y">Last year</option>
+                    <option value="custom">Custom range...</option>
+                </select>
+            </div>
+            <button class="primary-btn" onclick="openExportModal()">📥 Export Report</button>
+        </div>
+    </div>
+
+    <!-- REPORT TABS -->
+    <div class="report-tabs" id="reportTabs">
+        <button class="report-tab active" data-tab="overview" onclick="switchReportTab('overview')">📊 Overview</button>
+        <button class="report-tab" data-tab="funnel" onclick="switchReportTab('funnel')">📈 Hiring Funnel</button>
+        <button class="report-tab" data-tab="jobs" onclick="switchReportTab('jobs')">💼 Job Performance</button>
+        <button class="report-tab" data-tab="interviewers" onclick="switchReportTab('interviewers')">👥 Interviewer Workload</button>
+        <button class="report-tab" data-tab="time" onclick="switchReportTab('time')">⏱️ Time to Hire</button>
+        <button class="report-tab" data-tab="conversion" onclick="switchReportTab('conversion')">🔄 Conversion Rates</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="report-stats">
+        <div class="r-stat">
+            <div class="r-stat-icon">📥</div>
+            <div class="r-stat-value" id="rstatApplications">0</div>
+            <div class="r-stat-label">Applications</div>
+            <div class="r-stat-trend positive" id="rtrendApplications">↑ +0%</div>
+        </div>
+        <div class="r-stat">
+            <div class="r-stat-icon">🎙️</div>
+            <div class="r-stat-value" id="rstatInterviews">0</div>
+            <div class="r-stat-label">Interviews</div>
+            <div class="r-stat-trend positive" id="rtrendInterviews">↑ +0%</div>
+        </div>
+        <div class="r-stat">
+            <div class="r-stat-icon">✅</div>
+            <div class="r-stat-value" id="rstatCompleted">0</div>
+            <div class="r-stat-label">Completed</div>
+            <div class="r-stat-trend positive" id="rtrendCompleted">↑ +0%</div>
+        </div>
+        <div class="r-stat">
+            <div class="r-stat-icon">🎯</div>
+            <div class="r-stat-value" id="rstatHired">0</div>
+            <div class="r-stat-label">Hired</div>
+            <div class="r-stat-trend positive" id="rtrendHired">↑ +0%</div>
+        </div>
+        <div class="r-stat">
+            <div class="r-stat-icon">📊</div>
+            <div class="r-stat-value" id="rstatAvgScore">0%</div>
+            <div class="r-stat-label">Avg Score</div>
+            <div class="r-stat-trend" id="rtrendAvgScore">—</div>
+        </div>
+        <div class="r-stat">
+            <div class="r-stat-icon">⏱️</div>
+            <div class="r-stat-value" id="rstatTimeToHire">0d</div>
+            <div class="r-stat-label">Time to Hire</div>
+            <div class="r-stat-trend" id="rtrendTimeToHire">—</div>
+        </div>
+    </div>
+
+    <!-- TAB PANELS -->
+    <div class="tab-panel active" id="panelOverview">
+        <div class="chart-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📈 Applications Over Time</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="applicationsChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3v18h18"></path>
+                            <path d="m19 9-5 5-4-4-3 3"></path>
+                        </svg>
+                        <strong>Line Chart: Applications Trend</strong>
+                        <p style="font-size:11px;margin-top:4px;">Daily/weekly application volume over time</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🎙️ Interview Completion Rate</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="completionChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                        <strong>Completion Rate Gauge</strong>
+                        <p style="font-size:11px;margin-top:4px;">Scheduled vs completed interviews</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📊 Candidate Status Distribution</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="statusChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                        <strong>Status Distribution</strong>
+                        <p style="font-size:11px;margin-top:4px;">Donut chart of candidates by stage</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🏆 Score Distribution</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="scoreChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3v18h18"></path>
+                            <path d="m19 9-5 5-4-4-3 3"></path>
+                        </svg>
+                        <strong>Score Histogram</strong>
+                        <p style="font-size:11px;margin-top:4px;">Distribution of interview scores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="panelFunnel" style="display:none;">
+        <div class="chart-card full-width">
+            <div class="chart-header">
+                <h3 class="chart-title">📈 Hiring Funnel</h3>
+            </div>
+            <div class="chart-container">
+                <div class="funnel-container" id="funnelChart">
+                    <div class="funnel-stage">
+                        <div class="funnel-bar" id="funnelApplied" style="height:100%;width:300px;"></div>
+                        <div class="funnel-label">Applied</div>
+                        <div class="funnel-value" id="funnelValApplied">0</div>
+                        <div class="funnel-percent" id="funnelPctApplied">100%</div>
+                    </div>
+                    <div class="funnel-stage">
+                        <div class="funnel-bar" id="funnelReview" style="height:75%;width:225px;"></div>
+                        <div class="funnel-label">Under Review</div>
+                        <div class="funnel-value" id="funnelValReview">0</div>
+                        <div class="funnel-percent" id="funnelPctReview">75%</div>
+                    </div>
+                    <div class="funnel-stage">
+                        <div class="funnel-bar" id="funnelShortlisted" style="height:50%;width:150px;"></div>
+                        <div class="funnel-label">Shortlisted</div>
+                        <div class="funnel-value" id="funnelValShortlisted">0</div>
+                        <div class="funnel-percent" id="funnelPctShortlisted">50%</div>
+                    </div>
+                    <div class="funnel-stage">
+                        <div class="funnel-bar" id="funnelInterviewed" style="height:30%;width:90px;"></div>
+                        <div class="funnel-label">Interviewed</div>
+                        <div class="funnel-value" id="funnelValInterviewed">0</div>
+                        <div class="funnel-percent" id="funnelPctInterviewed">30%</div>
+                    </div>
+                    <div class="funnel-stage">
+                        <div class="funnel-bar" id="funnelHired" style="height:15%;width:45px;"></div>
+                        <div class="funnel-label">Hired</div>
+                        <div class="funnel-value" id="funnelValHired">0</div>
+                        <div class="funnel-percent" id="funnelPctHired">15%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🔄 Stage Conversion Rates</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="table-report">
+                        <table id="conversionTable">
+                            <thead>
+                                <tr>
+                                    <th>Stage Transition</th>
+                                    <th>Count</th>
+                                    <th>Conversion Rate</th>
+                                    <th>Benchmark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Applied → Review</td><td id="convARCount">0</td><td id="convARRate">0%</td><td>>90%</td></tr>
+                                <tr><td>Review → Shortlist</td><td id="convRSCount">0</td><td id="convRSRate">0%</td><td>30-50%</td></tr>
+                                <tr><td>Shortlist → Interview</td><td id="convSICount">0</td><td id="convSIRate">0%</td><td>60-80%</td></tr>
+                                <tr><td>Interview → Offer</td><td id="convIOCount">0</td><td id="convIORate">0%</td><td>20-30%</td></tr>
+                                <tr><td>Offer → Hire</td><td id="convOHCount">0</td><td id="convOHRate">0%</td><td>>90%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">⚠️ Drop-off Analysis</h3>
+                </div>
+                <div class="chart-container">
+                    <div id="dropoffAnalysis">
+                        <div class="empty-state" style="min-height:200px;padding:20px;">
+                            <strong>No drop-off data yet</strong>
+                            <p style="font-size:11px;margin-top:4px;">Data will appear as candidates progress through stages</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="panelJobs" style="display:none;">
+        <div class="chart-card full-width">
+            <div class="chart-header">
+                <h3 class="chart-title">💼 Job Opening Performance</h3>
+            </div>
+            <div class="chart-container">
+                <div class="table-report">
+                    <table id="jobsTable">
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Applications</th>
+                                <th>Interviews</th>
+                                <th>Hired</th>
+                                <th>Conversion</th>
+                                <th>Avg Time to Fill</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📊 Applications by Department</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="deptChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                        <strong>Department Distribution</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">⏱️ Time to Fill by Role</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="ttfChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                        <strong>Time to Fill Chart</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="panelInterviewers" style="display:none;">
+        <div class="chart-card full-width">
+            <div class="chart-header">
+                <h3 class="chart-title">👥 Interviewer Workload</h3>
+            </div>
+            <div class="chart-container">
+                <div class="workload-grid" id="workloadGrid">
+                    <div class="empty-state" style="min-height:200px;padding:20px;">
+                        <strong>No interviewer data</strong>
+                        <p style="font-size:11px;margin-top:4px;">Interviewer workload will appear as interviews are completed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📅 Interviews per Interviewer</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="interviewerCountChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3v18h18"></path>
+                            <path d="m19 9-5 5-4-4-3 3"></path>
+                        </svg>
+                        <strong>Interviewer Count Chart</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">⭐ Evaluation Quality</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="evalQualityChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                        <strong>Evaluation Quality Score</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="panelTime" style="display:none;">
+        <div class="chart-card full-width">
+            <div class="chart-header">
+                <h3 class="chart-title">⏱️ Time to Hire Analysis</h3>
+            </div>
+            <div class="chart-container">
+                <div class="table-report">
+                    <table id="timeToHireTable">
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Candidate</th>
+                                <th>Applied</th>
+                                <th>Hired</th>
+                                <th>Days to Hire</th>
+                                <th>Stages</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timeToHireBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📊 Avg Time by Stage</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="table-report">
+                        <table id="stageTimeTable">
+                            <thead>
+                                <tr><th>Stage</th><th>Avg Days</th><th>Min</th><th>Max</th><th>Std Dev</th></tr>
+                            </thead>
+                            <tbody id="stageTimeBody">
+                                <tr><td>Applied → Review</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr><td>Review → Shortlist</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr><td>Shortlist → Interview</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr><td>Interview → Decision</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                                <tr><td>Decision → Offer</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📈 Time to Hire Trend</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="tthTrendChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3v18h18"></path>
+                            <path d="m19 9-5 5-4-4-3 3"></path>
+                        </svg>
+                        <strong>Time to Hire Trend</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="panelConversion" style="display:none;">
+        <div class="chart-card full-width">
+            <div class="chart-header">
+                <h3 class="chart-title">🔄 Conversion Rates by Dimension</h3>
+            </div>
+            <div class="chart-container">
+                <div class="chart-row">
+                    <div class="chart-card" style="min-height:auto;">
+                        <div class="chart-header" style="margin-bottom:16px;">
+                            <h3 class="chart-title">By Interview Type</h3>
+                        </div>
+                        <div class="table-report">
+                            <table id="convByTypeTable">
+                                <thead><tr><th>Type</th><th>Interviews</th><th>Hired</th><th>Rate</th></tr></thead>
+                                <tbody id="convByTypeBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="chart-card" style="min-height:auto;">
+                        <div class="chart-header" style="margin-bottom:16px;">
+                            <h3 class="chart-title">By Department</h3>
+                        </div>
+                        <div class="table-report">
+                            <table id="convByDeptTable">
+                                <thead><tr><th>Department</th><th>Applications</th><th>Hired</th><th>Rate</th></tr></thead>
+                                <tbody id="convByDeptBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">📊 Source Effectiveness</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="table-report">
+                        <table id="sourceTable">
+                            <thead><tr><th>Source</th><th>Applications</th><th>Interviews</th><th>Hired</th><th>Quality Score</th></tr></thead>
+                            <tbody id="sourceBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">🎯 Score vs Hire Correlation</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="scoreHireChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 10v6"></path>
+                            <path d="M6 10v6"></path>
+                            <path d="M6 14v6"></path>
+                            <path d="M10 14h8"></path>
+                            <path d="M6 18h18"></path>
+                        </svg>
+                        <strong>Score vs Hire Scatter</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</div>
+
+<!-- =====================================================
+     EXPORT MODAL
+===================================================== -->
+
+<div class="modal-overlay" id="exportModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title">📥 Export Report</h2>
+            <button class="modal-close" onclick="closeExportModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Report Type</label>
+                <select id="exportType">
+                    <option value="overview">Executive Overview</option>
+                    <option value="funnel">Hiring Funnel</option>
+                    <option value="jobs">Job Performance</option>
+                    <option value="interviewers">Interviewer Workload</option>
+                    <option value="time_to_hire">Time to Hire</option>
+                    <option value="conversion">Conversion Rates</option>
+                    <option value="full">Full Report (All Sections)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Date Range</label>
+                <select id="exportDateRange">
+                    <option value="7d">Last 7 days</option>
+                    <option value="30d" selected>Last 30 days</option>
+                    <option value="90d">Last 90 days</option>
+                    <option value="6m">Last 6 months</option>
+                    <option value="1y">Last year</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Format</label>
+                <select id="exportFormat">
+                    <option value="pdf">PDF Report</option>
+                    <option value="csv">CSV Data</option>
+                    <option value="both">Both PDF & CSV</option>
+                </select>
+            </div>
+            <div class="export-options">
+                <label class="export-option">
+                    <input type="checkbox" id="includeCharts" checked>
+                    <div class="export-option-info">
+                        <div class="export-option-title">Include Charts</div>
+                        <div class="export-option-desc">Embed visualizations in PDF</div>
+                    </div>
+                </label>
+                <label class="export-option">
+                    <input type="checkbox" id="includeRawData">
+                    <div class="export-option-info">
+                        <div class="export-option-title">Include Raw Data</div>
+                        <div class="export-option-desc">Append data tables to report</div>
+                    </div>
+                </label>
+                <label class="export-option">
+                    <input type="checkbox" id="includeAIInsights" checked>
+                    <div class="export-option-info">
+                        <div class="export-option-title">AI Insights</div>
+                        <div class="export-option-desc">Include AI-generated analysis</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="secondary-btn" onclick="closeExportModal()">Cancel</button>
+            <button class="primary-btn" onclick="generateExport()">Generate Export</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+<script src="hr-auth.js"></script>
+<script>
+/* =====================================================
+   HR REPORTS — ANALYTICS & EXPORT
+   ===================================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDUFMHq2wIWsleGnt4e47G_Jq-Yc_hD4NM",
+    authDomain: "ai-personal-interview-28bb5.firebaseapp.com",
+    projectId: "ai-personal-interview-28bb5",
+    storageBucket: "ai-personal-interview-28bb5.firebasestorage.app",
+    messagingSenderId: "485537566038",
+    appId: "1:485537566038:web:6415da72123dd942ef9af7"
+};
+
+const API_BASE = "/api/hr";
+
+let auth = null;
+let currentTab = 'overview';
+let reportData = {};
+
+try {firebase.initializeApp(firebaseConfig);auth = firebase.auth();}catch(e){console.error(e);}
+
+/* =====================================================
+   INIT
+   ===================================================== */
+
+async function initReports() {
+    const authorized = await window.HRAuth.initPage([window.HRAuth.PERMISSIONS.REPORTS_VIEW]);
+    if (!authorized) return;
+
+    await loadReports();
+    setupEventListeners();
+}
+
+document.addEventListener('DOMContentLoaded', initReports);
+
+function setupEventListeners() {
+    // Tab switching
+    document.querySelectorAll('.report-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchReportTab(tab.dataset.tab));
+    });
+}
+
+function switchReportTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.report-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.querySelectorAll('.tab-panel').forEach(p => p.style.display = p.id === 'panel' + tab.charAt(0).toUpperCase() + tab.slice(1) ? 'block' : 'none');
+
+    // Load tab-specific data if needed
+    if (tab === 'funnel' && !reportData.funnel) loadFunnelData();
+    if (tab === 'jobs' && !reportData.jobs) loadJobsData();
+    if (tab === 'interviewers' && !reportData.interviewers) loadInterviewerData();
+    if (tab === 'time' && !reportData.timeToHire) loadTimeToHireData();
+    if (tab === 'conversion' && !reportData.conversion) loadConversionData();
+}
+
+/* =====================================================
+   DATA LOADING
+   ===================================================== */
+
+async function loadReports() {
+    try {
+        const token = await getToken();
+        const dateRange = document.getElementById('dateRange').value;
+        const params = new URLSearchParams({dateRange, limit: '500'});
+
+        const [overview, funnel, jobs, interviewers, timeToHire, conversion] = await Promise.all([
+            fetchAPI('/reports/overview?' + params),
+            fetchAPI('/reports/funnel?' + params),
+            fetchAPI('/reports/jobs?' + params),
+            fetchAPI('/reports/interviewers?' + params),
+            fetchAPI('/reports/time-to-hire?' + params),
+            fetchAPI('/reports/conversion?' + params)
+        ]);
+
+        reportData = {overview, funnel, jobs, interviewers, timeToHire, conversion};
+
+        renderOverview(overview);
+        renderFunnel(funnel);
+        renderJobs(jobs);
+        renderInterviewers(interviewers);
+        renderTimeToHire(timeToHire);
+        renderConversion(conversion);
+
+    } catch (e) {
+        console.error('Load reports error:', e);
+        showToast('Failed to load reports', 'error');
+    }
+}
+
+async function fetchAPI(endpoint) {
+    const token = await getToken();
+    const res = await fetch(API_BASE + endpoint, {headers: authHeaders(token)});
+    if (!res.ok) throw new Error('API error: ' + res.status);
+    return res.json();
+}
+
+/* =====================================================
+   RENDER FUNCTIONS
+   ===================================================== */
+
+function renderOverview(data) {
+    if (!data) return;
+
+    animateNumber('rstatApplications', data.applications || 0);
+    animateNumber('rstatInterviews', data.interviews || 0);
+    animateNumber('rstatCompleted', data.completed || 0);
+    animateNumber('rstatHired', data.hired || 0);
+    animateNumber('rstatAvgScore', data.avgScore || 0);
+    animateNumber('rstatTimeToHire', data.avgTimeToHire || 0);
+
+    setTrend('rtrendApplications', data.applicationsTrend || 0);
+    setTrend('rtrendInterviews', data.interviewsTrend || 0);
+    setTrend('rtrendCompleted', data.completedTrend || 0);
+    setTrend('rtrendHired', data.hiredTrend || 0);
+    setTrend('rtrendAvgScore', data.avgScoreTrend || 0);
+    setTrend('rtrendTimeToHire', data.timeToHireTrend || 0, true); // Lower is better
+}
+
+function renderFunnel(data) {
+    if (!data) return;
+
+    const stages = [
+        {key: 'applied', label: 'Applied', id: 'Applied'},
+        {key: 'review', label: 'Under Review', id: 'Review'},
+        {key: 'shortlisted', label: 'Shortlisted', id: 'Shortlisted'},
+        {key: 'interviewed', label: 'Interviewed', id: 'Interviewed'},
+        {key: 'hired', label: 'Hired', id: 'Hired'}
+    ];
+
+    const maxCount = data.applied || 1;
+
+    stages.forEach(stage => {
+        const count = data[stage.key] || 0;
+        const pct = maxCount > 0 ? Math.round((count / maxCount) * 100) : 0;
+        const heightPct = (count / maxCount) * 100;
+
+        document.getElementById('funnelVal' + stage.id).textContent = count.toLocaleString();
+        document.getElementById('funnelPct' + stage.id).textContent = pct + '%';
+
+        const bar = document.getElementById('funnel' + stage.id);
+        if (bar) {
+            bar.style.height = heightPct + '%';
+            bar.style.width = (300 * (count / maxCount)) + 'px';
+        }
+    });
+
+    // Conversion rates
+    const conversions = [
+        {from: 'applied', to: 'review', id: 'AR'},
+        {from: 'review', to: 'shortlisted', id: 'RS'},
+        {from: 'shortlisted', to: 'interviewed', id: 'SI'},
+        {from: 'interviewed', to: 'hired', id: 'IO'}
+    ];
+
+    conversions.forEach(c => {
+        const fromCount = data[c.from] || 1;
+        const toCount = data[c.to] || 0;
+        const rate = fromCount > 0 ? Math.round((toCount / fromCount) * 100) : 0;
+
+        document.getElementById('conv' + c.id + 'Count').textContent = toCount.toLocaleString();
+        document.getElementById('conv' + c.id + 'Rate').textContent = rate + '%';
+    });
+
+    // Offer to hire (simplified)
+    document.getElementById('convOHCount').textContent = (data.hired || 0).toLocaleString();
+    document.getElementById('convOHRate').textContent = data.hired && data.selected ? Math.round((data.hired / data.selected) * 100) + '%' : '—';
+}
+
+function renderJobs(data) {
+    if (!data || !data.jobs) return;
+
+    const tbody = document.getElementById('jobsTableBody');
+    tbody.innerHTML = data.jobs.map(job => {
+        const conversion = job.applications > 0 ? Math.round((job.hired / job.applications) * 100) : 0;
+        return `
+            <tr>
+                <td>${escapeHTML(job.title)}</td>
+                <td>${escapeHTML(job.department)}</td>
+                <td><span class="status-badge status-${(job.status||'open').toLowerCase()}">${formatStatus(job.status)}</span></td>
+                <td>${job.applications || 0}</td>
+                <td>${job.interviews || 0}</td>
+                <td>${job.hired || 0}</td>
+                <td>${conversion}%</td>
+                <td>${job.avgTimeToFill || '—'} days</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function renderInterviewers(data) {
+    if (!data || !data.interviewers) {
+        document.getElementById('workloadGrid').innerHTML = `
+            <div class="empty-state" style="min-height:200px;padding:20px;">
+                <strong>No interviewer data</strong>
+                <p style="font-size:11px;margin-top:4px;">Workload data will appear as interviews are completed</p>
+            </div>
+        `;
+        return;
+    }
+
+    document.getElementById('workloadGrid').innerHTML = data.interviewers.map(iw => {
+        const total = iw.totalInterviews || 0;
+        const byType = iw.byType || {};
+        const types = ['hr', 'technical', 'coding', 'system', 'behavioural', 'managerial', 'final'];
+
+        return `
+            <div class="workload-card">
+                <div class="workload-header">
+                    <div class="workload-name">${escapeHTML(iw.name)}</div>
+                    <div class="workload-count">${total}</div>
+                </div>
+                <div class="workload-bars">
+                    ${types.filter(t => byType[t]).map(t => `
+                        <div class="workload-bar-row">
+                            <span class="workload-bar-label">${formatType(t)}</span>
+                            <div class="workload-bar-track">
+                                <div class="workload-bar-fill" style="width:${total > 0 ? (byType[t] / total * 100) : 0}%;background:${getTypeColor(t)};"></div>
+                            </div>
+                            <span class="workload-bar-value">${byType[t]}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function renderTimeToHire(data) {
+    if (!data) return;
+
+    // Time to hire table
+    if (data.hires) {
+        document.getElementById('timeToHireBody').innerHTML = data.hires.map(h => `
+            <tr>
+                <td>${escapeHTML(h.jobTitle)}</td>
+                <td>${escapeHTML(h.candidateName)}</td>
+                <td>${formatDate(h.appliedAt)}</td>
+                <td>${formatDate(h.hiredAt)}</td>
+                <td><strong>${h.daysToHire}</strong></td>
+                <td>${h.stages || '—'}</td>
+            </tr>
+        `).join('');
+    }
+
+    // Stage time table
+    if (data.stageTimes) {
+        document.getElementById('stageTimeBody').innerHTML = Object.entries(data.stageTimes).map(([stage, stats]) => `
+            <tr>
+                <td>${formatStage(stage)}</td>
+                <td>${stats.avg || '—'}</td>
+                <td>${stats.min || '—'}</td>
+                <td>${stats.max || '—'}</td>
+                <td>${stats.stdDev || '—'}</td>
+            </tr>
+        `).join('');
+    }
+}
+
+function renderConversion(data) {
+    if (!data) return;
+
+    // By type
+    if (data.byType) {
+        document.getElementById('convByTypeBody').innerHTML = data.byType.map(t => `
+            <tr>
+                <td>${formatType(t.type)}</td>
+                <td>${t.interviews || 0}</td>
+                <td>${t.hired || 0}</td>
+                <td>${t.interviews > 0 ? Math.round((t.hired / t.interviews) * 100) : 0}%</td>
+            </tr>
+        `).join('');
+    }
+
+    // By department
+    if (data.byDepartment) {
+        document.getElementById('convByDeptBody').innerHTML = data.byDepartment.map(d => `
+            <tr>
+                <td>${escapeHTML(d.department)}</td>
+                <td>${d.applications || 0}</td>
+                <td>${d.hired || 0}</td>
+                <td>${d.applications > 0 ? Math.round((d.hired / d.applications) * 100) : 0}%</td>
+            </tr>
+        `).join('');
+    }
+
+    // By source
+    if (data.bySource) {
+        document.getElementById('sourceBody').innerHTML = data.bySource.map(s => `
+            <tr>
+                <td>${formatSource(s.source)}</td>
+                <td>${s.applications || 0}</td>
+                <td>${s.interviews || 0}</td>
+                <td>${s.hired || 0}</td>
+                <td>${s.qualityScore || '—'}</td>
+            </tr>
+        `).join('');
+    }
+}
+
+/* =====================================================
+   LAZY LOAD TAB DATA
+   ===================================================== */
+
+async function loadFunnelData() {
+    try {
+        const token = await getToken();
+        const dateRange = document.getElementById('dateRange').value;
+        const data = await fetchAPI('/reports/funnel?dateRange=' + dateRange);
+        reportData.funnel = data;
+        renderFunnel(data);
+    } catch (e) {console.error(e);}
+}
+
+async function loadJobsData() {
+    try {
+        const token = await getToken();
+        const dateRange = document.getElementById('dateRange').value;
+        const data = await fetchAPI('/reports/jobs?dateRange=' + dateRange);
+        reportData.jobs = data;
+        renderJobs(data);
+    } catch (e) {console.error(e);}
+}
+
+async function loadInterviewerData() {
+    try {
+        const token = await getToken();
+        const dateRange = document.getElementById('dateRange').value;
+        const data = await fetchAPI('/reports/interviewers?dateRange=' + dateRange);
+        reportData.interviewers = data;
+        renderInterviewers(data);
+    } catch (e) {console.error(e);}
+}
+
+async function loadTimeToHireData() {
+    try {
+        const token = await getToken();
+        const dateRange = document.getElementById('dateRange').value;
+        const data = await fetchAPI('/reports/time-to-hire?dateRange=' + dateRange);
+        reportData.timeToHire = data;
+        renderTimeToHire(data);
+    } catch (e) {console.error(e);}
+}
+
+async function loadConversionData() {
+    try {
+        const token = await getToken();
+        const dateRange = document.getElementById('dateRange').value;
+        const data = await fetchAPI('/reports/conversion?dateRange=' + dateRange);
+        reportData.conversion = data;
+        renderConversion(data);
+    } catch (e) {console.error(e);}
+}
+
+/* =====================================================
+   EXPORT MODAL
+   ===================================================== */
+
+function openExportModal() {
+    document.getElementById('exportModal').classList.add('open');
+}
+
+function closeExportModal() {
+    document.getElementById('exportModal').classList.remove('open');
+}
+
+async function generateExport() {
+    const type = document.getElementById('exportType').value;
+    const dateRange = document.getElementById('exportDateRange').value;
+    const format = document.getElementById('exportFormat').value;
+    const includeCharts = document.getElementById('includeCharts').checked;
+    const includeRawData = document.getElementById('includeRawData').checked;
+    const includeAIInsights = document.getElementById('includeAIInsights').checked;
+
+    const btn = document.querySelector('#exportModal .primary-btn');
+    const original = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Generating...';
+
+    try {
+        const token = await getToken();
+        const res = await fetch(API_BASE + '/reports/export', {
+            method: 'POST',
+            headers: {...authHeaders(token), 'Content-Type': 'application/json'},
+            body: JSON.stringify({type, dateRange, format, includeCharts, includeRawData, includeAIInsights})
+        });
+
+        if (!res.ok) throw new Error('Export failed');
+
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `interviewai-report-${type}-${dateRange}.${format === 'pdf' ? 'pdf' : 'csv'}`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+
+        showToast('Report exported successfully', 'success');
+        closeExportModal();
+    } catch (e) {
+        console.error(e);
+        showToast('Failed to generate export', 'error');
+    } finally {
+        btn.disabled = false; btn.innerHTML = original;
+    }
+}
+
+/* =====================================================
+   HELPERS
+   ===================================================== */
+
+async function getToken() {
+    if (auth && auth.currentUser) return await auth.currentUser.getIdToken();
+    return '';
+}
+
+function authHeaders(token) {
+    return {
+        'Authorization': 'Bearer ' + token,
+        'X-Organization-ID': window.HRAuth.getOrganizationId()
+    };
+}
+
+function escapeHTML(str) {if(!str)return'';return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
+function formatDate(iso) {if(!iso)return'—';return new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+function formatStatus(s) {const l={'open':'Open','closed':'Closed','draft':'Draft','on-hold':'On Hold'};return l[s]||s;}
+function formatType(t) {const l={'hr':'HR Round','technical':'Technical','coding':'Coding','system':'System Design','behavioural':'Behavioural','managerial':'Managerial','final':'Final'};return l[t]||t;}
+function formatStage(s) {const l={'applied':'Applied→Review','review':'Review→Shortlist','shortlisted':'Shortlist→Interview','interviewed':'Interview→Decision','hired':'Decision→Hire'};return l[s]||s;}
+function formatSource(s) {const l={'manual':'Manual','referral':'Referral','linkedin':'LinkedIn','job_board':'Job Board','company_site':'Company Site','recruiter':'Recruiter'};return l[s]||s;}
+function getTypeColor(t) {const c={'hr':'#8b5cf6','technical':'#38bdf8','coding':'#22d3ee','system':'#ec4899','behavioural':'#fbbf24','managerial':'#a855f7','final':'#fb7185'};return c[t]||'#8b5cf6';}
+
+function animateNumber(id, target) {const el=document.getElementById(id);if(!el)return;let c=0,s=20,i=target/s,n=0;const t=setInterval(()=>{c+=i;if(++n>=s){c=target;clearInterval(t);}el.textContent=Math.round(c).toLocaleString();},30);}
+function setTrend(id, value, lowerBetter = false) {const el=document.getElementById(id);if(!el)return;const prefix=value>=0?'+':'';el.textContent=prefix+value+'%';el.className='r-stat-trend '+(value>0?(lowerBetter?'negative':'positive'):value<0?(lowerBetter?'positive':'negative'):'');}
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+function showToast(msg,type='info'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+(type==='error'?'error':type==='success'?'success':'');setTimeout(()=>t.className='toast',3000);}
+</script>
+</body>
+</html>

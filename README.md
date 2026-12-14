@@ -23,6 +23,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 - ✅ **Interview Scheduling** - Calendar (month/week/list), conflict detection
 - ✅ **Interview Room** - 3-panel workspace (candidate, questions, notes/evaluation)
 - ✅ **Evaluations** - Scorecards, AI analysis, hiring recommendations
+- ✅ **Reports** - Funnel, time-to-hire, conversion rates, interviewer workload
 
 ## 🏗️ Architecture
 
@@ -50,6 +51,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 │   ├── hr-schedule.html     # Interview calendar
 │   ├── hr-interview-room.html # Live interview workspace
 │   ├── hr-evaluations.html  # Assessment review
+│   ├── hr-reports.html      # Analytics & export
 │   └── hr-auth.js           # Shared auth module
 │
 ├── Backend
@@ -246,6 +248,7 @@ Interview 1──M Evaluations
 | 5 | ✅ | Interview Scheduling |
 | 6 | ✅ | Interview Workspace |
 | 7 | ✅ | Evaluations |
+| 8 | ✅ | Reports & Analytics |
 | 9 | 🔄 | Live Video (Future) |
 
 ## 🤝 Contributing
