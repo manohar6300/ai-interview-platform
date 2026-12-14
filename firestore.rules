@@ -1,0 +1,231 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ============================================================
+    // InterviewAI HR - Firestore Security Rules
+    // Organization-level data isolation enforced on all HR collections
+    // ============================================================
+
+    // Helper function to get user's HR role and organization
+    function getHRUserData(uid) {
+      return get(/databases/$(database)/documents/organization_members/$(uid)).data;
+    }
+
+    function isHRMember(uid) {
+      return exists(/databases/$(database)/documents/organization_members/$(uid));
+    }
+
+    function userOrganization(uid) {
+      return getHRUserData(uid).organizationId;
+    }
+
+    function userRole(uid) {
+      return getHRUserData(uid).role;
+    }
+
+    function userPermissions(uid) {
+      return getHRUserData(uid).permissions || [];
+    }
+
+    function hasPermission(uid, permission) {
+      return permission in userPermissions(uid) || userRole(uid) == 'super-admin';
+    }
+
+    function sameOrganization(resource) {
+      return resource.data.organizationId == userOrganization(request.auth.uid);
+    }
+
+    // ============================================================
+    // CANDIDATES
+    // ============================================================
+    match /candidates/{candidateId} {
+      // HR users can read candidates in their organization
+      allow read: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        sameOrganization(resource);
+
+      // HR users with candidate:create permission can create
+      allow create: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'candidate:create') &&
+        request.resource.data.organizationId == userOrganization(request.auth.uid);
+
+      // HR users with candidate:update permission can update
+      allow update: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'candidate:update') &&
+        sameOrganization(resource) &&
+        request.resource.data.organizationId == resource.data.organizationId;
+
+      // HR users with candidate:delete permission can delete
+      allow delete: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'candidate:delete') &&
+        sameOrganization(resource);
+    }
+
+    // ============================================================
+    // JOBS
+    // ============================================================
+    match /jobs/{jobId} {
+      allow read: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        sameOrganization(resource);
+
+      allow create: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'job:create') &&
+        request.resource.data.organizationId == userOrganization(request.auth.uid);
+
+      allow update: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'job:update') &&
+        sameOrganization(resource) &&
+        request.resource.data.organizationId == resource.data.organizationId;
+
+      allow delete: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'job:delete') &&
+        sameOrganization(resource);
+    }
+
+    // ============================================================
+    // INTERVIEWS
+    // ============================================================
+    match /interviews/{interviewId} {
+      allow read: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        sameOrganization(resource);
+
+      allow create: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'interview:schedule') &&
+        request.resource.data.organizationId == userOrganization(request.auth.uid);
+
+      allow update: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        (hasPermission(request.auth.uid, 'interview:schedule') ||
+         hasPermission(request.auth.uid, 'interview:conduct')) &&
+        sameOrganization(resource) &&
+        request.resource.data.organizationId == resource.data.organizationId;
+
+      allow delete: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'interview:cancel') &&
+        sameOrganization(resource);
+    }
+
+    // ============================================================
+    // EVALUATIONS
+    // ============================================================
+    match /evaluations/{evaluationId} {
+      allow read: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        sameOrganization(resource);
+
+      allow create: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'evaluation:create') &&
+        request.resource.data.organizationId == userOrganization(request.auth.uid);
+
+      allow update: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'evaluation:update') &&
+        sameOrganization(resource) &&
+        request.resource.data.organizationId == resource.data.organizationId;
+
+      // Only users with evaluation:finalize can finalize
+      allow update: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        hasPermission(request.auth.uid, 'evaluation:finalize') &&
+        sameOrganization(resource) &&
+        request.resource.data.organizationId == resource.data.organizationId &&
+        request.resource.data.finalized == true;
+    }
+
+    // ============================================================
+    // ORGANIZATION MEMBERS
+    // ============================================================
+    match /organization_members/{memberId} {
+      // Users can read their own membership
+      allow read: if request.auth != null &&
+        request.auth.uid == memberId;
+
+      // Super admins and HR admins can manage members
+      allow create, update, delete: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        (userRole(request.auth.uid) == 'super-admin' ||
+         userRole(request.auth.uid) == 'hr-admin') &&
+        hasPermission(request.auth.uid, 'org:manage_users');
+    }
+
+    // ============================================================
+    // ORGANIZATIONS
+    // ============================================================
+    match /organizations/{orgId} {
+      allow read: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        userOrganization(request.auth.uid) == orgId;
+
+      allow create: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        userRole(request.auth.uid) == 'super-admin';
+
+      allow update: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        (userRole(request.auth.uid) == 'super-admin' ||
+         (userRole(request.auth.uid) == 'hr-admin' && hasPermission(request.auth.uid, 'org:settings'))) &&
+        userOrganization(request.auth.uid) == orgId;
+    }
+
+    // ============================================================
+    // AUDIT LOGS
+    // ============================================================
+    match /audit_logs/{logId} {
+      // Only super admins and HR admins can read audit logs
+      allow read: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        (userRole(request.auth.uid) == 'super-admin' ||
+         userRole(request.auth.uid) == 'hr-admin') &&
+        hasPermission(request.auth.uid, 'system:audit') &&
+        resource.data.organizationId == userOrganization(request.auth.uid);
+
+      // System creates audit logs (via backend)
+      allow create: if false; // Only backend with admin SDK can create
+    }
+
+    // ============================================================
+    // NOTIFICATIONS
+    // ============================================================
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        resource.data.recipientId == request.auth.uid;
+
+      allow update: if request.auth != null &&
+        isHRMember(request.auth.uid) &&
+        resource.data.recipientId == request.auth.uid;
+    }
+
+    // ============================================================
+    // CANDIDATE PORTAL DATA (existing)
+    // ============================================================
+    // These rules allow candidates to access their own data only
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /interviews/{interviewId} {
+      // Candidates can read their own interviews
+      allow read: if request.auth != null &&
+        request.auth.uid == resource.data.candidateUid;
+    }
+
+    // ============================================================
+    // DEFAULT DENY
+    // ============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
