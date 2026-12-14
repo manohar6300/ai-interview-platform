@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewAI HR — Command Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#050712;
+    --bg2:#0a0d1d;
+    --panel:rgba(15,18,40,.78);
+    --panel2:rgba(19,23,50,.9);
+    --border:rgba(255,255,255,.09);
+    --purple:#8b5cf6;
+    --violet:#a855f7;
+    --pink:#ec4899;
+    --blue:#38bdf8;
+    --cyan:#22d3ee;
+    --green:#34d399;
+    --yellow:#fbbf24;
+    --red:#fb7185;
+    --white:#f8fafc;
+    --muted:#8f98b8;
+    --font:'Inter',sans-serif;
+    --head:'Syne',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(124,58,237,.18),transparent 30%),
+        radial-gradient(circle at 85% 25%,rgba(236,72,153,.12),transparent 30%),
+        radial-gradient(circle at 50% 100%,rgba(37,99,235,.12),transparent 35%),
+        var(--bg);
+    color:var(--white);
+    font-family:var(--font);
+}
+
+button,
+a{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.layout{
+    min-height:100vh;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:260px;
+    padding:24px 16px;
+    background:rgba(5,7,18,.92);
+    border-right:1px solid var(--border);
+    backdrop-filter:blur(25px);
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:4px 8px 20px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:18px;
+}
+
+.logo-icon{
+    width:39px;
+    height:39px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#7c3aed,#ec4899);
+    box-shadow:0 0 25px rgba(139,92,246,.45);
+    font-size:20px;
+}
+
+.logo-title{
+    font-family:var(--head);
+    font-size:17px;
+    font-weight:800;
+}
+
+.logo-sub{
+    font-size:8px;
+    letter-spacing:2px;
+    color:#b794f4;
+    margin-top:2px;
+}
+
+.section-label{
+    color:#626b8b;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    padding:15px 12px 7px;
+}
+
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.nav a{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:11px 12px;
+    border-radius:11px;
+    color:#9299b6;
+    font-size:13px;
+    transition:.2s;
+    border:1px solid transparent;
+}
+
+.nav a:hover{
+    color:white;
+    background:rgba(255,255,255,.05);
+    transform:translateX(2px);
+}
+
+.nav a.active{
+    color:#ddd0ff;
+    background:linear-gradient(90deg,rgba(124,58,237,.27),rgba(124,58,237,.06));
+    border:1px solid rgba(139,92,246,.25);
+}
+
+.nav-icon{
+    width:20px;
+    text-align:center;
+    font-size:16px;
+}
+
+.profile{
+    margin-top:auto;
+    border-top:1px solid var(--border);
+    padding-top:15px;
+}
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:11px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:rgba(255,255,255,.025);
+}
+
+.avatar{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#7c3aed,#ec4899);
+    font-weight:800;
+}
+
+.profile-name{
+    font-size:12px;
+    font-weight:700;
+}
+
+.profile-role{
+    color:#727b99;
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+    margin-left:260px;
+    padding:30px;
+    max-width:1600px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.welcome h1{
+    font-family:var(--head);
+    font-size:28px;
+    font-weight:800;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#c084fc,#f472b6,#60a5fa);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.welcome p{
+    margin-top:6px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.search-box{
+    position:relative;
+}
+
+.search-box input{
+    width:280px;
+    height:40px;
+    padding:0 40px 0 14px;
+    border:1px solid rgba(139,92,246,0.22);
+    border-radius:10px;
+    background:rgba(16,19,42,0.85);
+    color:white;
+    font-size:13px;
+}
+
+.search-box input:focus{
+    border-color:#a855f7;
+    box-shadow:0 0 0 3px rgba(139,92,246,0.12);
+}
+
+.search-box svg{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#6f7898;
+}
+
+.notification-btn{
+    position:relative;
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.035);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--white);
+}
+
+.notification-badge{
+    position:absolute;
+    top:4px;
+    right:4px;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#fb7185;
+    color:white;
+    font-size:10px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.primary-btn{
+    border:0;
+    color:white;
+    padding:12px 19px;
+    border-radius:12px;
+    font-weight:800;
+    background:linear-gradient(105deg,#7c3aed,#a855f7,#ec4899);
+    box-shadow:0 0 25px rgba(139,92,246,.35);
+    transition:.2s;
+}
+
+.primary-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 35px rgba(139,92,246,.5);
+}
+
+.secondary-btn{
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.04);
+    color:white;
+    border-radius:11px;
+    padding:11px 17px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.secondary-btn:hover{
+    background:rgba(255,255,255,.08);
+}
+
+/* =====================================================
+   STATS / KPI CARDS
+===================================================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.stat{
+    position:relative;
+    overflow:hidden;
+    padding:19px;
+    border:1px solid var(--border);
+    border-radius:17px;
+    background:var(--panel);
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+
+.stat:hover{
+    border-color:rgba(139,92,246,.3);
+    transform:translateY(-2px);
+    box-shadow:0 14px 35px rgba(0,0,0,.22);
+}
+
+.stat::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:2px;
+    background:linear-gradient(90deg,transparent,rgba(139,92,246,.45),transparent);
+    opacity:.45;
+}
+
+.stat-icon{
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:11px;
+    background:rgba(139,92,246,.09);
+    border:1px solid rgba(139,92,246,.12);
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.stat-number{
+    font-family:var(--head);
+    font-size:29px;
+    font-weight:800;
+    letter-spacing:-.7px;
+}
+
+.stat-label{
+    color:#7e87a5;
+    font-size:11px;
+    margin-top:3px;
+}
+
+.stat-trend{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    color:#43e0a9;
+    font-size:10px;
+    margin-top:9px;
+}
+
+.stat-trend.negative{
+    color:#fb7185;
+}
+
+/* =====================================================
+   PIPELINE VISUALIZATION
+===================================================== */
+
+.pipeline{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.pipe-stage{
+    position:relative;
+    padding:20px 16px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:var(--panel);
+    text-align:center;
+}
+
+.pipe-stage::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:-6px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--border);
+    transform:translateY(-50%);
+}
+
+.pipe-stage:first-child::before{
+    display:none;
+}
+
+.pipe-stage::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:-6px;
+    right:50%;
+    height:2px;
+    background:var(--border);
+    transform:translateY(-50%);
+}
+
+.pipe-stage:first-child::after{
+    display:none;
+}
+
+.pipe-stage.active::before{
+    background:var(--violet);
+    box-shadow:0 0 12px var(--violet);
+}
+
+.pipe-stage.active::after{
+    background:linear-gradient(90deg,var(--violet),transparent);
+}
+
+.pipe-icon{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.pipe-count{
+    font-family:var(--head);
+    font-size:28px;
+    font-weight:800;
+}
+
+.pipe-label{
+    color:var(--muted);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    margin-top:4px;
+}
+
+/* =====================================================
+   SECTION CARDS
+===================================================== */
+
+.section{
+    margin-bottom:18px;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+}
+
+.section-title{
+    font-family:var(--head);
+    font-size:16px;
+    letter-spacing:-.15px;
+}
+
+.section-title::after{
+    content:"";
+    display:inline-block;
+    width:18px;
+    height:1px;
+    margin-left:9px;
+    vertical-align:middle;
+    background:rgba(168,85,247,.35);
+}
+
+.card{
+    border:1px solid var(--border);
+    border-radius:18px;
+    background:var(--panel);
+    padding:21px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 35px rgba(0,0,0,.12);
+    transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+
+.card:hover{
+    border-color:rgba(168,85,247,.18);
+    box-shadow:0 14px 32px rgba(0,0,0,.16);
+}
+
+.card-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+}
+
+.card-title h3{
+    font-family:var(--head);
+    font-size:15px;
+}
+
+.card-badge{
+    color:#bda3ff;
+    font-size:9px;
+    font-weight:800;
+    padding:5px 9px;
+    border-radius:20px;
+    border:1px solid rgba(139,92,246,.25);
+    background:rgba(139,92,246,.1);
+}
+
+/* =====================================================
+   UPCOMING INTERVIEWS
+===================================================== */
+
+.interview-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:12px;
+    background:rgba(255,255,255,.02);
+    transition:background .18s ease,transform .18s ease,border-color .18s ease;
+}
+
+.interview-row:hover{
+    background:rgba(139,92,246,.045);
+    transform:translateX(2px);
+    border-color:rgba(139,92,246,.28);
+}
+
+.interview-avatar{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(139,92,246,.14);
+    font-size:16px;
+}
+
+.interview-info{
+    flex:1;
+    min-width:0;
+}
+
+.interview-candidate{
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.interview-meta{
+    color:#69728f;
+    font-size:10px;
+    margin-top:3px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.interview-type{
+    padding:2px 8px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.type-hr{background:rgba(139,92,246,.2);color:#c084fc;}
+.type-technical{background:rgba(56,189,248,.2);color:#38bdf8;}
+.type-coding{background:rgba(34,211,238,.2);color:#22d3ee;}
+.type-system{background:rgba(236,72,153,.2);color:#f472b6;}
+.type-behavioural{background:rgba(251,191,36,.2);color:#fbbf24;}
+.type-managerial{background:rgba(168,85,247,.2);color:#a855f7;}
+
+.interview-time{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:#c084fc;
+    font-size:12px;
+    font-weight:700;
+}
+
+.interview-actions{
+    display:flex;
+    gap:8px;
+}
+
+.btn-icon{
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.03);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--muted);
+    transition:.2s;
+}
+
+.btn-icon:hover{
+    border-color:var(--violet);
+    color:var(--violet);
+    background:rgba(139,92,246,.1);
+}
+
+/* =====================================================
+   RECENT CANDIDATES
+===================================================== */
+
+.candidate-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:12px;
+    background:rgba(255,255,255,.02);
+    transition:.2s;
+}
+
+.candidate-row:hover{
+    background:rgba(139,92,246,.045);
+    border-color:rgba(139,92,246,.28);
+}
+
+.candidate-avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#7c3aed,#ec4899);
+    font-weight:800;
+    font-size:14px;
+}
+
+.candidate-info{
+    flex:1;
+    min-width:0;
+}
+
+.candidate-name{
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.candidate-details{
+    color:#69728f;
+    font-size:10px;
+    margin-top:2px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.candidate-status{
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.status-applied{background:rgba(148,163,184,.2);color:#94a3b8;}
+.status-review{background:rgba(56,189,248,.2);color:#38bdf8;}
+.status-shortlisted{background:rgba(34,211,238,.2);color:#22d3ee;}
+.status-scheduled{background:rgba(236,72,153,.2);color:#f472b6;}
+.status-interviewed{background:rgba(168,85,247,.2);color:#a855f7;}
+.status-selected{background:rgba(52,211,153,.2);color:#34d399;}
+.status-rejected{background:rgba(251,113,133,.2);color:#fb7185;}
+.status-withdrawn{background:rgba(251,191,36,.2);color:#fbbf24;}
+
+/* =====================================================
+   ACTIVITY FEED
+===================================================== */
+
+.activity-item{
+    display:flex;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,.04);
+}
+
+.activity-item:last-child{
+    border-bottom:none;
+}
+
+.activity-icon{
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(139,92,246,.14);
+    flex-shrink:0;
+}
+
+.activity-content{
+    flex:1;
+    min-width:0;
+}
+
+.activity-text{
+    font-size:12px;
+    line-height:1.5;
+}
+
+.activity-text strong{
+    color:var(--white);
+}
+
+.activity-time{
+    color:#69728f;
+    font-size:9px;
+    margin-top:3px;
+}
+
+/* =====================================================
+   JOB PERFORMANCE
+===================================================== */
+
+.job-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:12px;
+    background:rgba(255,255,255,.02);
+    transition:.2s;
+}
+
+.job-row:hover{
+    background:rgba(139,92,246,.045);
+    border-color:rgba(139,92,246,.28);
+}
+
+.job-info{
+    flex:1;
+    min-width:0;
+}
+
+.job-title{
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.job-meta{
+    color:#69728f;
+    font-size:10px;
+    margin-top:2px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.job-stats{
+    display:flex;
+    gap:16px;
+    align-items:center;
+}
+
+.job-stat{
+    text-align:right;
+}
+
+.job-stat-value{
+    font-family:var(--head);
+    font-size:18px;
+    font-weight:800;
+}
+
+.job-stat-label{
+    color:#69728f;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+}
+
+/* =====================================================
+   CHARTS CONTAINER
+===================================================== */
+
+.chart-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.chart-card{
+    min-height:280px;
+}
+
+.chart-placeholder{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#69728f;
+    background:rgba(255,255,255,.02);
+    border:1px dashed rgba(139,92,246,.2);
+    border-radius:14px;
+    padding:24px;
+    text-align:center;
+}
+
+.chart-placeholder svg{
+    width:60px;
+    height:60px;
+    margin-bottom:12px;
+    opacity:0.5;
+}
+
+/* =====================================================
+   AI INSIGHTS
+===================================================== */
+
+.ai-insight-card{
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(168,85,247,.3);
+    background:
+        radial-gradient(circle at 80% 20%,rgba(168,85,247,.15),transparent 40%),
+        var(--panel);
+}
+
+.ai-insight-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.ai-pulse{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#a855f7;
+    animation:pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.5;transform:scale(1.2);}
+}
+
+.ai-insight-text{
+    color:#d5d8ec;
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.quick-action{
+    text-align:left;
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:rgba(255,255,255,.025);
+    color:white;
+    transition:.2s;
+}
+
+.quick-action:hover{
+    transform:translateY(-3px);
+    border-color:rgba(139,92,246,.45);
+    background:rgba(139,92,246,.08);
+}
+
+.quick-icon{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(139,92,246,.1);
+    border:1px solid rgba(139,92,246,.12);
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.quick-title{
+    font-size:13px;
+    font-weight:800;
+}
+
+.quick-desc{
+    color:#727b99;
+    font-size:10px;
+    margin-top:5px;
+    line-height:1.4;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-state{
+    min-height:150px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    border:1px dashed rgba(139,92,246,.2);
+    border-radius:14px;
+    color:#7f88a8;
+    background:rgba(139,92,246,.025);
+    padding:24px;
+}
+
+.empty-state strong{
+    color:#d9dcf0;
+    margin-bottom:5px;
+    display:block;
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+#toast{
+    position:fixed;
+    top:22px;
+    left:50%;
+    transform:translate(-50%,-100px);
+    padding:12px 20px;
+    border-radius:12px;
+    background:rgba(15,18,40,.95);
+    border:1px solid rgba(139,92,246,.35);
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+    font-size:12px;
+    font-weight:700;
+    z-index:9999;
+    opacity:0;
+    transition:.35s;
+}
+
+#toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+#toast.error{border-color:#fb7185;}
+#toast.success{border-color:#34d399;}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+.mobile-button{
+    display:none;
+}
+
+@media(max-width:1200px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .pipeline{grid-template-columns:repeat(3,1fr);}
+    .quick-grid{grid-template-columns:repeat(2,1fr);}
+    .chart-grid{grid-template-columns:1fr;}
+}
+
+@media(max-width:900px){
+    .sidebar{transform:translateX(-100%);transition:.3s;}
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;padding:20px;}
+    .mobile-button{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.04);color:white;}
+    .topbar{align-items:flex-start;}
+    .search-box input{width:180px;}
+}
+
+@media(max-width:600px){
+    .main{padding:15px;}
+    .top-actions{width:100%;justify-content:space-between;flex-wrap:wrap;}
+    .top-actions .primary-btn{flex:1;}
+    .stats{grid-template-columns:1fr 1fr;gap:9px;}
+    .stat{padding:14px;}
+    .stat-number{font-size:23px;}
+    .pipeline{grid-template-columns:repeat(2,1fr);}
+    .quick-grid{grid-template-columns:1fr;}
+    .chart-grid{grid-template-columns:1fr;}
+}
+
+/* =====================================================
+   ENTRANCE ANIMATIONS
+===================================================== */
+
+@keyframes dashboardFadeUp{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:none}
+}
+
+.stats,.pipeline,.section{
+    animation:dashboardFadeUp .45s ease both;
+}
+
+.pipeline{animation-delay:.05s;}
+.section:nth-child(3){animation-delay:.1s;}
+.section:nth-child(4){animation-delay:.15s;}
+.section:nth-child(5){animation-delay:.2s;}
+.section:nth-child(6){animation-delay:.25s;}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<div class="layout">
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <div>
+            <div class="logo-title">InterviewAI</div>
+            <div class="logo-sub">HR PORTAL</div>
+        </div>
+    </div>
+
+    <div class="section-label">Workspace</div>
+
+    <nav class="nav">
+        <a href="hr-dashboard.html" class="active">
+            <span class="nav-icon">📊</span>
+            Dashboard
+        </a>
+        <a href="hr-candidates.html">
+            <span class="nav-icon">👥</span>
+            Candidates
+        </a>
+        <a href="hr-jobs.html">
+            <span class="nav-icon">💼</span>
+            Job Openings
+        </a>
+        <a href="hr-schedule.html">
+            <span class="nav-icon">📅</span>
+            Interview Schedule
+        </a>
+        <a href="hr-interview-room.html">
+            <span class="nav-icon">🎙️</span>
+            Interview Room
+        </a>
+        <a href="hr-evaluations.html">
+            <span class="nav-icon">📝</span>
+            Evaluations
+        </a>
+        <a href="hr-reports.html">
+            <span class="nav-icon">📈</span>
+            Reports
+        </a>
+    </nav>
+
+    <div class="section-label">Account</div>
+
+    <nav class="nav">
+        <a href="hr-settings.html">
+            <span class="nav-icon">⚙️</span>
+            Settings
+        </a>
+    </nav>
+
+    <div class="profile">
+        <div class="profile-box">
+            <div class="avatar" id="hr-avatar">H</div>
+            <div>
+                <div class="profile-name" id="hr-user-name">HR User</div>
+                <div class="profile-role" id="hr-user-role">Recruiter</div>
+            </div>
+        </div>
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+    <div class="topbar">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+            <button class="mobile-button" onclick="toggleSidebar()">☰</button>
+            <div class="welcome">
+                <h1>
+                    Command Center
+                    <span class="gradient"> Dashboard</span>
+                </h1>
+                <p id="orgDisplay">InterviewAI Demo Organization</p>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <div class="search-box" style="display:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" placeholder="Search candidates, jobs..." id="globalSearch">
+            </div>
+            <button class="notification-btn" id="notificationBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notification-badge" id="notificationCount">3</span>
+            </button>
+            <button class="primary-btn" onclick="go('hr-schedule.html')">
+                📅 Schedule Interview
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================
+         KPI STATS
+    ================================================= -->
+
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-icon">👥</div>
+            <div class="stat-number" id="statTotalCandidates">0</div>
+            <div class="stat-label">Total Candidates</div>
+            <div class="stat-trend"><span>↑</span><span id="trendCandidates">+0%</span> vs last month</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">💼</div>
+            <div class="stat-number" id="statActiveJobs">0</div>
+            <div class="stat-label">Active Job Openings</div>
+            <div class="stat-trend"><span>↑</span><span id="trendJobs">+0%</span> vs last month</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">📥</div>
+            <div class="stat-number" id="statNewApplications">0</div>
+            <div class="stat-label">New Applications</div>
+            <div class="stat-trend"><span>↑</span><span id="trendApplications">+0%</span> this week</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-number" id="statShortlisted">0</div>
+            <div class="stat-label">Shortlisted</div>
+            <div class="stat-trend"><span>↑</span><span id="trendShortlisted">+0%</span> this week</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">📅</div>
+            <div class="stat-number" id="statScheduled">0</div>
+            <div class="stat-label">Interviews Scheduled</div>
+            <div class="stat-trend"><span>↑</span><span id="trendScheduled">+0%</span> this week</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">✅</div>
+            <div class="stat-number" id="statCompleted">0</div>
+            <div class="stat-label">Interviews Completed</div>
+            <div class="stat-trend"><span>↑</span><span id="trendCompleted">+0%</span> this week</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-number" id="statPendingEval">0</div>
+            <div class="stat-label">Pending Evaluations</div>
+            <div class="stat-trend negative"><span>⚠</span><span id="trendPendingEval">0</span> need review</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-number" id="statSelected">0</div>
+            <div class="stat-label">Selected Candidates</div>
+            <div class="stat-trend"><span>↑</span><span id="trendSelected">+0%</span> this month</div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">❌</div>
+            <div class="stat-number" id="statRejected">0</div>
+            <div class="stat-label">Rejected</div>
+            <div class="stat-trend"><span>—</span><span id="trendRejected">0</span> this month</div>
+        </div>
+    </section>
+
+    <!-- =================================================
+         RECRUITMENT PIPELINE
+    ================================================= -->
+
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Recruitment Pipeline</h2>
+        </div>
+
+        <div class="pipeline" id="pipeline">
+            <div class="pipe-stage" data-stage="applied">
+                <div class="pipe-icon">📥</div>
+                <div class="pipe-count" id="pipeApplied">0</div>
+                <div class="pipe-label">Applied</div>
+            </div>
+            <div class="pipe-stage" data-stage="review">
+                <div class="pipe-icon">🔍</div>
+                <div class="pipe-count" id="pipeReview">0</div>
+                <div class="pipe-label">Under Review</div>
+            </div>
+            <div class="pipe-stage" data-stage="shortlisted">
+                <div class="pipe-icon">⭐</div>
+                <div class="pipe-count" id="pipeShortlisted">0</div>
+                <div class="pipe-label">Shortlisted</div>
+            </div>
+            <div class="pipe-stage" data-stage="scheduled">
+                <div class="pipe-icon">📅</div>
+                <div class="pipe-count" id="pipeScheduled">0</div>
+                <div class="pipe-label">Scheduled</div>
+            </div>
+            <div class="pipe-stage" data-stage="interviewed">
+                <div class="pipe-icon">🎙️</div>
+                <div class="pipe-count" id="pipeInterviewed">0</div>
+                <div class="pipe-label">Interviewed</div>
+            </div>
+            <div class="pipe-stage" data-stage="decision">
+                <div class="pipe-icon">⚖️</div>
+                <div class="pipe-count" id="pipeDecision">0</div>
+                <div class="pipe-label">Decision</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================
+         CONTENT GRID
+    ================================================= -->
+
+    <section class="content-grid" style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;">
+
+        <!-- LEFT COLUMN -->
+        <div>
+
+            <!-- UPCOMING INTERVIEWS -->
+            <div class="card">
+                <div class="card-title">
+                    <h3>📅 Upcoming Interviews</h3>
+                    <a href="hr-schedule.html" class="card-badge">VIEW ALL</a>
+                </div>
+                <div id="upcomingInterviews">
+                    <div class="empty-state">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <strong>No upcoming interviews</strong>
+                        <p style="font-size:11px;margin-top:4px;">Schedule interviews to see them here</p>
+                        <button class="primary-btn" style="margin-top:12px;width:auto;" onclick="go('hr-schedule.html')">Schedule Interview</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT CANDIDATES -->
+            <div class="card" style="margin-top:18px;">
+                <div class="card-title">
+                    <h3>👥 Recently Added Candidates</h3>
+                    <a href="hr-candidates.html" class="card-badge">VIEW ALL</a>
+                </div>
+                <div id="recentCandidates">
+                    <div class="empty-state">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <strong>No candidates yet</strong>
+                        <p style="font-size:11px;margin-top:4px;">Add candidates to start building your pipeline</p>
+                        <button class="primary-btn" style="margin-top:12px;width:auto;" onclick="go('hr-candidates.html')">Add Candidate</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+
+            <!-- RECENT ACTIVITY -->
+            <div class="card">
+                <div class="card-title">
+                    <h3>🔔 Recent Activity</h3>
+                    <span class="card-badge">LIVE</span>
+                </div>
+                <div id="recentActivity">
+                    <div class="empty-state" style="min-height:120px;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                        <strong>No recent activity</strong>
+                        <p style="font-size:11px;margin-top:4px;">Activity will appear here as your team works</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOB PERFORMANCE -->
+            <div class="card" style="margin-top:18px;">
+                <div class="card-title">
+                    <h3>💼 Job Opening Performance</h3>
+                    <a href="hr-jobs.html" class="card-badge">VIEW ALL</a>
+                </div>
+                <div id="jobPerformance">
+                    <div class="empty-state" style="min-height:180px;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 10v6"></path>
+                            <path d="M6 10v6"></path>
+                            <path d="M6 14v6"></path>
+                            <path d="M10 14h8"></path>
+                            <path d="M6 18h18"></path>
+                        </svg>
+                        <strong>No job openings</strong>
+                        <p style="font-size:11px;margin-top:4px;">Create job openings to track performance</p>
+                        <button class="primary-btn" style="margin-top:12px;width:auto;" onclick="go('hr-jobs.html')">Create Job</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI INSIGHTS -->
+            <div class="card ai-insight-card" style="margin-top:18px;">
+                <div class="card-title">
+                    <h3>🤖 AI Recruitment Insights</h3>
+                    <span class="card-badge">AI</span>
+                </div>
+                <div class="ai-insight-header">
+                    <div class="ai-pulse"></div>
+                    <span style="color:#c084fc;font-size:11px;font-weight:700;letter-spacing:1px;">AI ANALYSIS</span>
+                </div>
+                <div class="ai-insight-text" id="aiInsights">
+                    <p>Welcome to InterviewAI HR! Add candidates, create job openings, and schedule interviews to unlock AI-powered recruitment insights.</p>
+                    <p style="margin-top:8px;font-size:11px;color:var(--muted);">Insights will include: pipeline bottlenecks, top-performing jobs, evaluation delays, and candidate quality trends.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =================================================
+         CHARTS ROW
+    ================================================= -->
+
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Analytics Overview</h2>
+        </div>
+        <div class="chart-grid">
+            <div class="card chart-card">
+                <div class="card-title">
+                    <h3>📊 Candidate Status Distribution</h3>
+                </div>
+                <div class="chart-placeholder" id="statusChart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <strong>Status Distribution Chart</strong>
+                    <p style="font-size:11px;margin-top:4px;">Chart visualization coming in Phase 7</p>
+                </div>
+            </div>
+            <div class="card chart-card">
+                <div class="card-title">
+                    <h3>📈 Hiring Conversion Funnel</h3>
+                </div>
+                <div class="chart-placeholder" id="conversionChart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 3v18h18"></path>
+                        <path d="m19 9-5 5-4-4-3 3"></path>
+                    </svg>
+                    <strong>Conversion Funnel Chart</strong>
+                    <p style="font-size:11px;margin-top:4px;">Chart visualization coming in Phase 7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================
+         QUICK ACTIONS
+    ================================================= -->
+
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Quick Actions</h2>
+        </div>
+        <div class="quick-grid">
+            <button class="quick-action" onclick="go('hr-candidates.html')">
+                <div class="quick-icon">👤</div>
+                <div class="quick-title">Add Candidate</div>
+                <div class="quick-desc">Manually add or invite a new candidate</div>
+            </button>
+            <button class="quick-action" onclick="go('hr-jobs.html')">
+                <div class="quick-icon">💼</div>
+                <div class="quick-title">Create Job Opening</div>
+                <div class="quick-desc">Post a new position to start receiving applications</div>
+            </button>
+            <button class="quick-action" onclick="go('hr-schedule.html')">
+                <div class="quick-icon">📅</div>
+                <div class="quick-title">Schedule Interview</div>
+                <div class="quick-desc">Book an interview with a candidate</div>
+            </button>
+            <button class="quick-action" onclick="go('hr-evaluations.html')">
+                <div class="quick-icon">📝</div>
+                <div class="quick-title">Review Evaluations</div>
+                <div class="quick-desc">Check pending interview evaluations</div>
+            </button>
+        </div>
+    </section>
+
+</main>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+<script src="hr-auth.js"></script>
+<script>
+/* =====================================================
+   HR DASHBOARD — DATA & RENDERING
+   ===================================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDUFMHq2wIWsleGnt4e47G_Jq-Yc_hD4NM",
+    authDomain: "ai-personal-interview-28bb5.firebaseapp.com",
+    projectId: "ai-personal-interview-28bb5",
+    storageBucket: "ai-personal-interview-28bb5.firebasestorage.app",
+    messagingSenderId: "485537566038",
+    appId: "1:485537566038:web:6415da72123dd942ef9af7"
+};
+
+const API_BASE = "/api/hr";
+
+let auth = null;
+let currentUser = null;
+
+try {
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+} catch (error) {
+    console.error("Firebase init failed:", error);
+}
+
+/* =====================================================
+   INIT
+   ===================================================== */
+
+async function initDashboard() {
+    // Initialize auth module
+    const authorized = await window.HRAuth.initPage([window.HRAuth.PERMISSIONS.REPORTS_VIEW]);
+    if (!authorized) return;
+
+    // Load dashboard data
+    await loadDashboardData();
+
+    // Set up real-time listeners
+    setupRealtimeListeners();
+}
+
+document.addEventListener('DOMContentLoaded', initDashboard);
+
+/* =====================================================
+   DATA LOADING
+   ===================================================== */
+
+async function loadDashboardData() {
+    try {
+        showLoadingState();
+
+        const [stats, pipeline, upcoming, recent, activity, jobs, insights] = await Promise.all([
+            fetchAPI('/stats'),
+            fetchAPI('/pipeline'),
+            fetchAPI('/interviews/upcoming?limit=5'),
+            fetchAPI('/candidates/recent?limit=5'),
+            fetchAPI('/activity/recent?limit=10'),
+            fetchAPI('/jobs/performance?limit=5'),
+            fetchAPI('/insights')
+        ]);
+
+        renderStats(stats);
+        renderPipeline(pipeline);
+        renderUpcomingInterviews(upcoming);
+        renderRecentCandidates(recent);
+        renderActivity(activity);
+        renderJobPerformance(jobs);
+        renderAIInsights(insights);
+
+    } catch (error) {
+        console.error('Dashboard load error:', error);
+        showErrorState();
+    }
+}
+
+async function fetchAPI(endpoint) {
+    const token = await getCurrentUserToken();
+    const response = await fetch(API_BASE + endpoint, {
+        headers: {
+            'Authorization': 'Bearer ' + token,
+            'X-Organization-ID': window.HRAuth.getOrganizationId()
+        }
+    });
+
+    if (!response.ok) {
+        if (response.status === 401) {
+            window.HRAuth.logout();
+            return;
+        }
+        throw new Error('API error: ' + response.status);
+    }
+
+    return response.json();
+}
+
+async function getCurrentUserToken() {
+    if (auth && auth.currentUser) {
+        return await auth.currentUser.getIdToken();
+    }
+    return '';
+}
+
+function showLoadingState() {
+    document.querySelectorAll('.stat-number').forEach(el => {
+        el.textContent = '—';
+    });
+}
+
+function showErrorState() {
+    document.querySelectorAll('.stat-number').forEach(el => {
+        el.textContent = 'Err';
+    });
+}
+
+/* =====================================================
+   RENDER FUNCTIONS
+   ===================================================== */
+
+function renderStats(data) {
+    if (!data) return;
+
+    animateNumber('statTotalCandidates', data.totalCandidates || 0);
+    animateNumber('statActiveJobs', data.activeJobs || 0);
+    animateNumber('statNewApplications', data.newApplications || 0);
+    animateNumber('statShortlisted', data.shortlisted || 0);
+    animateNumber('statScheduled', data.scheduledInterviews || 0);
+    animateNumber('statCompleted', data.completedInterviews || 0);
+    animateNumber('statPendingEval', data.pendingEvaluations || 0);
+    animateNumber('statSelected', data.selected || 0);
+    animateNumber('statRejected', data.rejected || 0);
+
+    // Trends
+    setTrend('trendCandidates', data.candidatesTrend || 0);
+    setTrend('trendJobs', data.jobsTrend || 0);
+    setTrend('trendApplications', data.applicationsTrend || 0);
+    setTrend('trendShortlisted', data.shortlistedTrend || 0);
+    setTrend('trendScheduled', data.scheduledTrend || 0);
+    setTrend('trendCompleted', data.completedTrend || 0);
+    setTrend('trendPendingEval', data.pendingEvalTrend || 0, true);
+    setTrend('trendSelected', data.selectedTrend || 0);
+    setTrend('trendRejected', data.rejectedTrend || 0);
+}
+
+function animateNumber(elementId, target) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+
+    let current = 0;
+    const steps = 20;
+    const increment = target / steps;
+    let count = 0;
+
+    const timer = setInterval(() => {
+        count++;
+        current += increment;
+        if (count >= steps) {
+            current = target;
+            clearInterval(timer);
+        }
+        el.textContent = Math.round(current).toLocaleString();
+    }, 30);
+}
+
+function setTrend(elementId, value, isNegative = false) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+
+    const prefix = value >= 0 ? '+' : '';
+    el.textContent = prefix + value + '%';
+    if (isNegative && value > 0) {
+        el.parentElement.classList.add('negative');
+    } else {
+        el.parentElement.classList.remove('negative');
+    }
+}
+
+function renderPipeline(data) {
+    if (!data) return;
+
+    const stages = ['applied', 'review', 'shortlisted', 'scheduled', 'interviewed', 'decision'];
+    stages.forEach(stage => {
+        const count = data[stage] || 0;
+        const countEl = document.getElementById('pipe' + stage.charAt(0).toUpperCase() + stage.slice(1));
+        if (countEl) {
+            animateNumber(countEl.id, count);
+        }
+        const stageEl = document.querySelector('.pipe-stage[data-stage="' + stage + '"]');
+        if (stageEl) {
+            stageEl.classList.toggle('active', count > 0);
+        }
+    });
+}
+
+function renderUpcomingInterviews(interviews) {
+    const container = document.getElementById('upcomingInterviews');
+    if (!container) return;
+
+    if (!interviews || interviews.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <strong>No upcoming interviews</strong>
+                <p style="font-size:11px;margin-top:4px;">Schedule interviews to see them here</p>
+                <button class="primary-btn" style="margin-top:12px;width:auto;" onclick="go('hr-schedule.html')">Schedule Interview</button>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = interviews.map(interview => `
+        <div class="interview-row">
+            <div class="interview-avatar">${interview.candidateName?.charAt(0) || '?'}</div>
+            <div class="interview-info">
+                <div class="interview-candidate">${escapeHTML(interview.candidateName || 'Unknown')}</div>
+                <div class="interview-meta">
+                    <span class="interview-type type-${(interview.type || 'technical').toLowerCase()}">${escapeHTML(interview.type || 'Technical')}</span>
+                    <span>${escapeHTML(interview.jobTitle || 'General')}</span>
+                </div>
+            </div>
+            <div class="interview-time">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                ${formatDateTime(interview.scheduledAt)}
+            </div>
+            <div class="interview-actions">
+                <button class="btn-icon" title="View" onclick="go('hr-interview-room.html?id=${interview.id}')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+                <button class="btn-icon" title="Reschedule" onclick="rescheduleInterview('${interview.id}')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderRecentCandidates(candidates) {
+    const container = document.getElementById('recentCandidates');
+    if (!container) return;
+
+    if (!candidates || candidates.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <strong>No candidates yet</strong>
+                <p style="font-size:11px;margin-top:4px;">Add candidates to start building your pipeline</p>
+                <button class="primary-btn" style="margin-top:12px;width:auto;" onclick="go('hr-candidates.html')">Add Candidate</button>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = candidates.map(candidate => `
+        <div class="candidate-row">
+            <div class="candidate-avatar">${(candidate.name || '?').charAt(0).toUpperCase()}</div>
+            <div class="candidate-info">
+                <div class="candidate-name">${escapeHTML(candidate.name || 'Unknown')}</div>
+                <div class="candidate-details">
+                    <span>${escapeHTML(candidate.email || '')}</span>
+                    <span>${escapeHTML(candidate.appliedJob || 'General')}</span>
+                </div>
+            </div>
+            <span class="candidate-status status-${(candidate.status || 'applied').toLowerCase()}">${formatStatus(candidate.status)}</span>
+        </div>
+    `).join('');
+}
+
+function renderActivity(activities) {
+    const container = document.getElementById('recentActivity');
+    if (!container) return;
+
+    if (!activities || activities.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state" style="min-height:120px;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+                <strong>No recent activity</strong>
+                <p style="font-size:11px;margin-top:4px;">Activity will appear here as your team works</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = activities.map(activity => `
+        <div class="activity-item">
+            <div class="activity-icon">
+                ${getActivityIcon(activity.type)}
+            </div>
+            <div class="activity-content">
+                <div class="activity-text">${escapeHTML(activity.message)}</div>
+                <div class="activity-time">${formatRelativeTime(activity.timestamp)}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderJobPerformance(jobs) {
+    const container = document.getElementById('jobPerformance');
+    if (!container) return;
+
+    if (!jobs || jobs.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state" style="min-height:180px;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M22 10v6"></path>
+                    <path d="M6 10v6"></path>
+                    <path d="M6 14v6"></path>
+                    <path d="M10 14h8"></path>
+                    <path d="M6 18h18"></path>
+                </svg>
+                <strong>No job openings</strong>
+                <p style="font-size:11px;margin-top:4px;">Create job openings to track performance</p>
+                <button class="primary-btn" style="margin-top:12px;width:auto;" onclick="go('hr-jobs.html')">Create Job</button>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = jobs.map(job => `
+        <div class="job-row">
+            <div class="job-info">
+                <div class="job-title">${escapeHTML(job.title || 'Untitled Position')}</div>
+                <div class="job-meta">
+                    <span>${escapeHTML(job.department || 'General')}</span>
+                    <span>${job.status || 'Open'}</span>
+                    <span>${job.location || 'Remote'}</span>
+                </div>
+            </div>
+            <div class="job-stats">
+                <div class="job-stat">
+                    <div class="job-stat-value">${job.applications || 0}</div>
+                    <div class="job-stat-label">Applications</div>
+                </div>
+                <div class="job-stat">
+                    <div class="job-stat-value">${job.interviews || 0}</div>
+                    <div class="job-stat-label">Interviews</div>
+                </div>
+                <div class="job-stat">
+                    <div class="job-stat-value">${job.hired || 0}</div>
+                    <div class="job-stat-label">Hired</div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderAIInsights(insights) {
+    const container = document.getElementById('aiInsights');
+    if (!container) return;
+
+    if (!insights || !insights.length) {
+        container.innerHTML = `
+            <p>Add candidates, create jobs, and schedule interviews to unlock AI-powered recruitment insights.</p>
+            <p style="margin-top:8px;font-size:11px;color:var(--muted);">Insights will include: pipeline bottlenecks, top-performing jobs, evaluation delays, and candidate quality trends.</p>
+        `;
+        return;
+    }
+
+    container.innerHTML = insights.map(insight => `
+        <p style="margin-bottom:8px;">${escapeHTML(insight.message)}</p>
+    `).join('');
+}
+
+/* =====================================================
+   HELPERS
+   ===================================================== */
+
+function escapeHTML(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+function formatDateTime(isoString) {
+    if (!isoString) return 'TBD';
+    const date = new Date(isoString);
+    return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'});
+}
+
+function formatRelativeTime(isoString) {
+    if (!isoString) return 'Just now';
+    const date = new Date(isoString);
+    const now = new Date();
+    const diff = now - date;
+    const minutes = Math.floor(diff / 60000);
+    const hours = Math.floor(diff / 3600000);
+    const days = Math.floor(diff / 86400000);
+
+    if (minutes < 1) return 'Just now';
+    if (minutes < 60) return minutes + 'm ago';
+    if (hours < 24) return hours + 'h ago';
+    return days + 'd ago';
+}
+
+function formatStatus(status) {
+    const labels = {
+        'applied': 'Applied',
+        'review': 'Under Review',
+        'shortlisted': 'Shortlisted',
+        'scheduled': 'Scheduled',
+        'interviewed': 'Interviewed',
+        'selected': 'Selected',
+        'rejected': 'Rejected',
+        'withdrawn': 'Withdrawn'
+    };
+    return labels[status] || status;
+}
+
+function getActivityIcon(type) {
+    const icons = {
+        'candidate_added': '👤',
+        'application_received': '📥',
+        'interview_scheduled': '📅',
+        'interview_completed': '✅',
+        'evaluation_submitted': '📝',
+        'candidate_selected': '🎯',
+        'candidate_rejected': '❌',
+        'job_created': '💼',
+        'job_updated': '✏️'
+    };
+    return icons[type] || '🔔';
+}
+
+function go(page) {
+    window.location.href = page;
+}
+
+function rescheduleInterview(id) {
+    showToast('Reschedule feature coming soon', 'info');
+}
+
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+
+function showToast(message, type = 'info') {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = 'toast show ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : '');
+    setTimeout(() => {
+        toast.className = 'toast';
+    }, 3000);
+}
+
+/* =====================================================
+   REAL-TIME LISTENERS
+   ===================================================== */
+
+function setupRealtimeListeners() {
+    // Refresh dashboard every 60 seconds
+    setInterval(() => {
+        loadDashboardData();
+    }, 60000);
+
+    // Listen for storage changes from other tabs
+    window.addEventListener('storage', (e) => {
+        if (e.key && e.key.startsWith('ai_hr_')) {
+            loadDashboardData();
+        }
+    });
+}
+
+console.log('InterviewAI HR Dashboard initialized ⚡');
+</script>
+</body>
+</html>
