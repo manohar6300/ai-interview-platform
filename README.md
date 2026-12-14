@@ -16,6 +16,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 - ✅ Interview results & analytics
 
 ### HR Portal (New)
+- ✅ **HR Login** - Role-based authentication with Firebase
 
 ## 🏗️ Architecture
 
@@ -36,6 +37,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 │   └── engine.js            # Progression intelligence
 │
 ├── HR Portal (New)
+│   ├── hr-login.html        # HR authentication
 │   └── hr-auth.js           # Shared auth module
 │
 ├── Backend
@@ -47,6 +49,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 │
 └── Assets
     ├── *.png                # Anime artwork
+    └── background images
 ```
 
 ## 🔐 Role System

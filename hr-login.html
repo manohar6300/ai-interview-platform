@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewAI HR — Secure Access</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#050712;
+    --bg2:#0a0d1d;
+    --panel:rgba(15,18,40,.78);
+    --panel2:rgba(19,23,50,.9);
+    --border:rgba(255,255,255,.09);
+    --purple:#8b5cf6;
+    --violet:#a855f7;
+    --pink:#ec4899;
+    --blue:#38bdf8;
+    --cyan:#22d3ee;
+    --green:#34d399;
+    --yellow:#fbbf24;
+    --red:#fb7185;
+    --white:#f8fafc;
+    --muted:#8f98b8;
+    --font:'Inter',sans-serif;
+    --head:'Syne',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(124,58,237,.18),transparent 30%),
+        radial-gradient(circle at 85% 25%,rgba(236,72,153,.12),transparent 30%),
+        radial-gradient(circle at 50% 100%,rgba(37,99,235,.12),transparent 35%),
+        var(--bg);
+    color:var(--white);
+    font-family:var(--font);
+    overflow-x:hidden;
+}
+
+button,
+a{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.page{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns: minmax(0, 1fr) 480px;
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 5, 17, 0.05) 20%,
+            rgba(3, 5, 17, 0.25) 55%,
+            rgba(3, 5, 17, 0.82) 100%
+        ),
+        url("hr-login-bg.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.left{
+    min-height:100vh;
+    padding:45px 7vw;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    z-index:2;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    font-size:24px;
+    font-weight:900;
+}
+
+.logo{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #c026d3
+        );
+    box-shadow:
+        0 0 30px rgba(139, 92, 246, 0.55);
+    font-size:21px;
+}
+
+.brand-name{
+    line-height:1;
+}
+
+.brand-name span{
+    color:var(--violet);
+}
+
+.brand-subtitle{
+    display:block;
+    margin-top:6px;
+    color:#a5b4fc;
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.hero{
+    max-width:650px;
+    margin-top:auto;
+    margin-bottom:auto;
+}
+
+.eyebrow{
+    color:#a78bfa;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:4px;
+    text-transform:uppercase;
+}
+
+.hero h1{
+    margin:20px 0;
+    font-size:clamp(52px, 6vw, 88px);
+    line-height:0.92;
+    letter-spacing:-4px;
+    color:white;
+    text-shadow:
+        0 10px 45px rgba(0, 0, 0, 0.8);
+}
+
+.hero h1 span{
+    color:#a855f7;
+    text-shadow:
+        0 0 35px rgba(168, 85, 247, 0.55);
+}
+
+.hero-description{
+    max-width:520px;
+    color:#d5d8ec;
+    font-size:19px;
+    line-height:1.55;
+}
+
+.features{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.feature{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#ddd6fe;
+    font-size:13px;
+    font-weight:800;
+}
+
+.feature-icon{
+    color:#a78bfa;
+    font-size:22px;
+}
+
+.quote{
+    max-width:300px;
+    color:#c4b5fd;
+    font-size:14px;
+    line-height:1.5;
+    font-style:italic;
+}
+
+/* =====================================================
+   LOGIN PANEL
+========================= */
+
+.panel-wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:35px 38px 35px 10px;
+    position:relative;
+    z-index:5;
+}
+
+.panel{
+    width:100%;
+    max-width:440px;
+    padding:34px;
+    border-radius:25px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(6, 9, 25, 0.95),
+            rgba(14, 12, 35, 0.93)
+        );
+    border:
+        1px solid rgba(168, 85, 247, 0.65);
+    box-shadow:
+        0 25px 90px rgba(0, 0, 0, 0.58),
+        0 0 55px rgba(139, 92, 246, 0.18),
+        inset 0 0 40px rgba(139, 92, 246, 0.04);
+    backdrop-filter:blur(18px);
+}
+
+.panel h2{
+    margin:0;
+    font-size:32px;
+    letter-spacing:-1px;
+}
+
+.panel-subtitle{
+    margin:8px 0 24px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.tabs{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    padding:4px;
+    margin-bottom:22px;
+    border-radius:12px;
+    background:rgba(255, 255, 255, 0.035);
+    border:
+        1px solid rgba(148, 163, 184, 0.12);
+}
+
+.tab{
+    height:40px;
+    border:none;
+    border-radius:9px;
+    background:transparent;
+    color:#8f98b8;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.tab.active{
+    color:white;
+    background:
+        linear-gradient(
+            135deg,
+            #6d28d9,
+            #9333ea
+        );
+    box-shadow:
+        0 5px 20px rgba(139, 92, 246, 0.28);
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    color:#9da5c5;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+}
+
+input,
+select{
+    width:100%;
+    height:48px;
+    padding:0 14px;
+    border:
+        1px solid rgba(139, 92, 246, 0.22);
+    border-radius:11px;
+    outline:none;
+    background:rgba(16, 19, 42, 0.85);
+    color:white;
+    font-size:14px;
+}
+
+input::placeholder{
+    color:#646d8d;
+}
+
+input:focus,
+select:focus{
+    border-color:#a855f7;
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.12),
+        0 0 22px rgba(139, 92, 246, 0.12);
+}
+
+.form-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:5px 0 18px;
+    font-size:12px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:#aeb6d1;
+}
+
+.remember input{
+    width:15px;
+    height:15px;
+    accent-color:#8b5cf6;
+}
+
+a{
+    color:#c084fc;
+    text-decoration:none;
+    font-weight:700;
+}
+
+a:hover{
+    color:white;
+}
+
+.primary-btn{
+    width:100%;
+    height:50px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #a855f7
+        );
+    box-shadow:
+        0 10px 35px rgba(139, 92, 246, 0.3);
+    transition:0.2s ease;
+}
+
+.primary-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:
+        0 15px 42px rgba(139, 92, 246, 0.42);
+}
+
+.primary-btn:active{
+    transform:translateY(0);
+}
+
+.primary-btn:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:22px 0;
+    color:#6f7898;
+    font-size:11px;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    height:1px;
+    flex:1;
+    background:
+        rgba(148, 163, 184, 0.16);
+}
+
+.socials{
+    display:grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+    gap:9px;
+}
+
+.social-btn{
+    height:44px;
+    border:
+        1px solid rgba(148, 163, 184, 0.17);
+    border-radius:10px;
+    background:
+        rgba(255, 255, 255, 0.035);
+    color:#dbe2f5;
+    cursor:pointer;
+    font-weight:800;
+    transition:0.2s ease;
+}
+
+.social-btn:hover{
+    background:
+        rgba(139, 92, 246, 0.1);
+    border-color:
+        rgba(168, 85, 247, 0.45);
+    transform:translateY(-1px);
+}
+
+.bottom-text{
+    margin-top:22px;
+    text-align:center;
+    color:#737d9f;
+    font-size:11px;
+}
+
+.hidden{
+    display:none;
+}
+
+.toast{
+    position:fixed;
+    top:24px;
+    left:50%;
+    z-index:100;
+    padding:12px 20px;
+    border-radius:12px;
+    background:
+        rgba(7, 9, 24, 0.96);
+    border:
+        1px solid rgba(168, 85, 247, 0.5);
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.5);
+    font-size:13px;
+    font-weight:800;
+    transform:
+        translate(-50%, -90px);
+    opacity:0;
+    transition:0.3s ease;
+}
+
+.toast.show{
+    opacity:1;
+    transform:
+        translate(-50%, 0);
+}
+
+.toast.error{
+    border-color:#fb7185;
+}
+
+.toast.success{
+    border-color:#34d399;
+}
+
+@media(max-width:950px){
+    .page{
+        grid-template-columns:1fr;
+        background-position:35% center;
+    }
+    .left{
+        min-height:55vh;
+        padding:30px 7vw;
+    }
+    .hero{
+        margin-top:80px;
+    }
+    .quote{
+        display:none;
+    }
+    .panel-wrap{
+        min-height:auto;
+        padding:0 7vw 45px;
+    }
+}
+
+@media(max-width:560px){
+    .hero h1{
+        font-size:52px;
+        letter-spacing:-3px;
+    }
+    .hero-description{
+        font-size:15px;
+    }
+    .features{
+        gap:15px;
+    }
+    .feature{
+        font-size:11px;
+    }
+    .panel{
+        padding:25px 20px;
+    }
+    .panel-wrap{
+        padding:0 18px 30px;
+    }
+    .socials{
+        grid-template-columns:1fr;
+    }
+}
+
+/* Loading spinner */
+.spinner{
+    display:inline-block;
+    width:18px;
+    height:18px;
+    border:2px solid rgba(255,255,255,0.3);
+    border-radius:50%;
+    border-top-color:white;
+    animation:spin 0.8s linear infinite;
+    margin-right:8px;
+    vertical-align:middle;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+/* Role badge */
+.role-badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    margin-left:8px;
+}
+
+.role-super-admin{background:linear-gradient(135deg,#fb7185,#f43f5e);color:white;}
+.role-hr-admin{background:linear-gradient(135deg,#8b5cf6,#a855f7);color:white;}
+.role-recruiter{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:white;}
+.role-interviewer{background:linear-gradient(135deg,#22d3ee,#06b6d4);color:white;}
+.role-viewer{background:linear-gradient(135deg,#94a3b8,#64748b);color:white;}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- =========================
+         LEFT / ANIME HERO
+    ========================== -->
+
+    <section class="left">
+
+        <div class="brand">
+            <div class="logo">⚡</div>
+            <div class="brand-name">
+                Interview<span>AI</span>
+                <small class="brand-subtitle">HR PORTAL</small>
+            </div>
+        </div>
+
+        <div class="hero">
+            <div class="eyebrow">
+                Recruitment Command Center
+            </div>
+            <h1>
+                HR<br>
+                <span>MANAGEMENT</span><br>
+                PORTAL
+            </h1>
+            <p class="hero-description">
+                Manage candidates, schedule interviews, evaluate talent,
+                and build your dream team with AI-powered recruitment intelligence.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <span class="feature-icon">◉</span>
+                    CANDIDATE TRACKING
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">▥</span>
+                    AI INTERVIEWS
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">♜</span>
+                    PIPELINE ANALYTICS
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">ϟ</span>
+                    TEAM COLLABORATION
+                </div>
+            </div>
+        </div>
+
+        <div class="quote">
+            "Great teams are built, not found."
+            <br>
+            — InterviewAI HR
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         LOGIN PANEL
+    ========================== -->
+
+    <section class="panel-wrap">
+
+        <div class="panel">
+
+            <h2>HR Secure Access</h2>
+            <div class="panel-subtitle">
+                Sign in to manage your recruitment pipeline
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button
+                    class="tab active"
+                    id="loginTab"
+                    type="button"
+                >
+                    Sign In
+                </button>
+                <button
+                    class="tab"
+                    id="forgotTab"
+                    type="button"
+                >
+                    Forgot Password
+                </button>
+            </div>
+
+            <!-- =========================
+                 LOGIN FORM
+            ========================== -->
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        id="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="hr@company.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <label class="remember">
+                        <input
+                            type="checkbox"
+                            id="remember"
+                        >
+                        Remember me
+                    </label>
+                    <a href="#" id="forgotLink">Forgot password?</a>
+                </div>
+
+                <button
+                    class="primary-btn"
+                    type="submit"
+                    id="loginBtn"
+                >
+                    ⚡ ACCESS COMMAND CENTER
+                </button>
+
+            </form>
+
+            <!-- =========================
+                 FORGOT PASSWORD FORM
+            ========================== -->
+
+            <form id="forgotForm" class="hidden">
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input
+                        id="forgotEmail"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="hr@company.com"
+                        required
+                    >
+                </div>
+
+                <p style="color:var(--muted);font-size:12px;margin-bottom:16px;">
+                    We'll send a password reset link to your email.
+                </p>
+
+                <button
+                    class="primary-btn"
+                    type="submit"
+                    id="forgotBtn"
+                >
+                    📧 SEND RESET LINK
+                </button>
+
+                <div style="margin-top:16px;text-align:center;">
+                    <button type="button" id="backToLogin" style="background:none;border:none;color:#c084fc;font-weight:700;cursor:pointer;">
+                        ← Back to Sign In
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">
+                or continue with
+            </div>
+
+            <!-- Social Login -->
+            <div class="socials">
+                <button
+                    class="social-btn"
+                    data-provider="Google"
+                    type="button"
+                >
+                    🔵 Google
+                </button>
+                <button
+                    class="social-btn"
+                    data-provider="Microsoft"
+                    type="button"
+                >
+                    ▦ Microsoft
+                </button>
+                <button
+                    class="social-btn"
+                    data-provider="GitHub"
+                    type="button"
+                >
+                    ◉ GitHub
+                </button>
+            </div>
+
+            <div class="bottom-text">
+                Authorized HR personnel only. All access is logged. ⚡
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+
+<script>
+/* =========================================================
+   INTERVIEWAI HR LOGIN — FIREBASE AUTH
+   Anime UI preserved. Role-based backend verification.
+   ========================================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDUFMHq2wIWsleGnt4e47G_Jq-Yc_hD4NM",
+    authDomain: "ai-personal-interview-28bb5.firebaseapp.com",
+    projectId: "ai-personal-interview-28bb5",
+    storageBucket: "ai-personal-interview-28bb5.firebasestorage.app",
+    messagingSenderId: "485537566038",
+    appId: "1:485537566038:web:6415da72123dd942ef9af7",
+    measurementId: "G-X2EZL7V67Y"
+};
+
+const HR_DASHBOARD_URL = "hr-dashboard.html";
+const VERIFY_TOKEN_ENDPOINT = "/api/hr/verify-token";
+
+const FIREBASE_READY =
+    firebaseConfig.apiKey !== "YOUR_API_KEY" &&
+    firebaseConfig.authDomain !== "YOUR_PROJECT.firebaseapp.com" &&
+    firebaseConfig.projectId !== "YOUR_PROJECT_ID" &&
+    firebaseConfig.appId !== "YOUR_APP_ID";
+
+let auth = null;
+
+try {
+    if (FIREBASE_READY) {
+        firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+            .catch(() => {});
+    }
+} catch (error) {
+    console.error("Firebase initialization failed:", error);
+}
+
+/* Helper */
+const $ = (id) => document.getElementById(id);
+
+/* Toast */
+function showToast(message, type = "") {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.className = "toast show " + type;
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+        toast.className = "toast";
+    }, 3200);
+}
+
+/* Email validation */
+function validEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+/* Firebase setup message */
+function requireFirebase() {
+    if (!auth) {
+        showToast(
+            "🔥 Add your Firebase Web App config first.",
+            "error"
+        );
+        console.error(
+            "Firebase is not configured. Replace the placeholder firebaseConfig values in hr-login.html."
+        );
+        return false;
+    }
+    return true;
+}
+
+/* Friendly Firebase errors */
+function firebaseError(error) {
+    const code = error && error.code ? error.code : "";
+
+    const messages = {
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/missing-password": "Please enter your password.",
+        "auth/invalid-credential": "Incorrect email or password.",
+        "auth/invalid-login-credentials": "Incorrect email or password.",
+        "auth/user-not-found": "No account exists with this email.",
+        "auth/wrong-password": "Incorrect password.",
+        "auth/email-already-in-use": "An account already exists with this email.",
+        "auth/weak-password": "Password should be at least 6 characters.",
+        "auth/popup-closed-by-user": "Sign-in window was closed.",
+        "auth/popup-blocked": "Your browser blocked the sign-in popup. Allow popups and try again.",
+        "auth/cancelled-popup-request": "Another sign-in window is already open.",
+        "auth/account-exists-with-different-credential": "An account already exists with another sign-in method.",
+        "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Console.",
+        "auth/unauthorized-domain": "This website domain is not authorized in Firebase Authentication.",
+        "auth/network-request-failed": "Network error. Check your internet connection.",
+        "auth/too-many-requests": "Too many attempts. Please wait and try again.",
+        "auth/requires-recent-login": "Please sign in again and retry."
+    };
+
+    return messages[code] || (error && error.message) || "Authentication failed. Please try again.";
+}
+
+/* =========================================================
+   ROLE VERIFICATION — BACKEND
+   ========================================================= */
+
+async function verifyHRRole(idToken) {
+    try {
+        const response = await fetch(VERIFY_TOKEN_ENDPOINT, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + idToken
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "HR access verification failed");
+        }
+
+        return data;
+    } catch (error) {
+        console.error("Role verification error:", error);
+        throw error;
+    }
+}
+
+/* =========================================================
+   LOGIN SUCCESS
+   ========================================================= */
+
+async function enterHRPortal(user, roleData) {
+    const name = user.displayName || user.email.split("@")[0];
+
+    localStorage.setItem("ai_hr_logged_in", "true");
+    localStorage.setItem("ai_hr_user_name", name);
+    localStorage.setItem("ai_hr_user_email", user.email || "");
+    localStorage.setItem("ai_hr_firebase_uid", user.uid || "");
+    localStorage.setItem("ai_hr_role", roleData.role || "recruiter");
+    localStorage.setItem("ai_hr_organization_id", roleData.organizationId || "");
+    localStorage.setItem("ai_hr_permissions", JSON.stringify(roleData.permissions || []));
+
+    const roleLabel = roleData.role || "recruiter";
+    const roleBadge = `<span class="role-badge role-${roleLabel}">${roleLabel.replace('-', ' ').toUpperCase()}</span>`;
+
+    showToast(
+        "⚡ Welcome to the Command Center, " + name + "! " + roleBadge,
+        "success"
+    );
+
+    setTimeout(() => {
+        window.location.href = HR_DASHBOARD_URL;
+    }, 800);
+}
+
+/* =========================================================
+   TABS
+   ========================================================= */
+$("loginTab").addEventListener("click", () => {
+    $("loginTab").classList.add("active");
+    $("forgotTab").classList.remove("active");
+    $("loginForm").classList.remove("hidden");
+    $("forgotForm").classList.add("hidden");
+});
+
+$("forgotTab").addEventListener("click", () => {
+    $("forgotTab").classList.add("active");
+    $("loginTab").classList.remove("active");
+    $("forgotForm").classList.remove("hidden");
+    $("loginForm").classList.add("hidden");
+});
+
+$("backToLogin").addEventListener("click", () => {
+    $("loginTab").classList.add("active");
+    $("forgotTab").classList.remove("active");
+    $("loginForm").classList.remove("hidden");
+    $("forgotForm").classList.add("hidden");
+});
+
+/* =========================================================
+   EMAIL LOGIN
+   ========================================================= */
+$("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    if (!validEmail(email)) {
+        showToast("⚠ Please enter a valid email.", "error");
+        $("email").focus();
+        return;
+    }
+
+    if (password.length < 6) {
+        showToast("⚠ Password must be at least 6 characters.", "error");
+        $("password").focus();
+        return;
+    }
+
+    if (!requireFirebase()) return;
+
+    const button = $("loginBtn");
+    const originalText = button.innerHTML;
+
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner"></span> Verifying Access...';
+
+    try {
+        const result = await auth.signInWithEmailAndPassword(email, password);
+        const idToken = await result.user.getIdToken();
+
+        // Verify HR role with backend
+        const roleData = await verifyHRRole(idToken);
+
+        enterHRPortal(result.user, roleData);
+    } catch (error) {
+        console.error(error);
+        showToast("⚠ " + firebaseError(error), "error");
+    } finally {
+        button.disabled = false;
+        button.innerHTML = originalText;
+    }
+});
+
+/* =========================================================
+   FORGOT PASSWORD
+   ========================================================= */
+$("forgotForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = $("forgotEmail").value.trim();
+
+    if (!validEmail(email)) {
+        showToast("⚠ Please enter a valid email.", "error");
+        $("forgotEmail").focus();
+        return;
+    }
+
+    if (!requireFirebase()) return;
+
+    const button = $("forgotBtn");
+    const originalText = button.innerHTML;
+
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner"></span> Sending...';
+
+    try {
+        await auth.sendPasswordResetEmail(email);
+        showToast("📧 Password reset email sent to " + email, "success");
+
+        setTimeout(() => {
+            $("loginTab").click();
+            $("forgotEmail").value = "";
+        }, 2000);
+    } catch (error) {
+        console.error(error);
+        showToast("⚠ " + firebaseError(error), "error");
+    } finally {
+        button.disabled = false;
+        button.innerHTML = originalText;
+    }
+});
+
+/* =========================================================
+   FORGOT PASSWORD LINK
+   ========================================================= */
+$("forgotLink").addEventListener("click", (event) => {
+    event.preventDefault();
+    $("forgotTab").click();
+
+    const email = $("email").value.trim();
+    if (validEmail(email)) {
+        $("forgotEmail").value = email;
+    }
+});
+
+/* =========================================================
+   GOOGLE / MICROSOFT / GITHUB LOGIN
+   ========================================================= */
+function getProvider(providerName) {
+    if (providerName === "Google") {
+        return new firebase.auth.GoogleAuthProvider();
+    }
+    if (providerName === "Microsoft") {
+        return new firebase.auth.OAuthProvider("microsoft.com");
+    }
+    if (providerName === "GitHub") {
+        return new firebase.auth.GithubAuthProvider();
+    }
+    return null;
+}
+
+async function socialLogin(button) {
+    const providerName = button.dataset.provider;
+
+    if (!requireFirebase()) return;
+
+    const provider = getProvider(providerName);
+
+    if (!provider) {
+        showToast("⚠ Unsupported sign-in provider.", "error");
+        return;
+    }
+
+    const originalText = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = "⚡ Connecting...";
+
+    try {
+        const result = await auth.signInWithPopup(provider);
+        const idToken = await result.user.getIdToken();
+
+        // Verify HR role with backend
+        const roleData = await verifyHRRole(idToken);
+
+        enterHRPortal(result.user, roleData);
+    } catch (error) {
+        console.error(error);
+        showToast("⚠ " + firebaseError(error), "error");
+    } finally {
+        button.disabled = false;
+        button.innerHTML = originalText;
+    }
+}
+
+document.querySelectorAll(".social-btn").forEach(button => {
+    button.addEventListener("click", () => socialLogin(button));
+});
+
+/* =========================================================
+   ENTER KEY
+   ========================================================= */
+document.addEventListener("keydown", event => {
+    if (
+        event.key === "Enter" &&
+        document.activeElement.tagName !== "BUTTON"
+    ) {
+        /* Browser form submission handles Enter. */
+    }
+});
+
+/* Helpful console message while config is still placeholder */
+if (!FIREBASE_READY) {
+    console.warn(
+        "InterviewAI HR: Firebase is not configured yet. Paste your Firebase Web App config into hr-login.html."
+    );
+}
+</script>
+
+</body>
+</html>
