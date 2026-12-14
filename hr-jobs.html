@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewAI HR — Job Openings</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#050712;
+    --bg2:#0a0d1d;
+    --panel:rgba(15,18,40,.78);
+    --panel2:rgba(19,23,50,.9);
+    --border:rgba(255,255,255,.09);
+    --purple:#8b5cf6;
+    --violet:#a855f7;
+    --pink:#ec4899;
+    --blue:#38bdf8;
+    --cyan:#22d3ee;
+    --green:#34d399;
+    --yellow:#fbbf24;
+    --red:#fb7185;
+    --white:#f8fafc;
+    --muted:#8f98b8;
+    --font:'Inter',sans-serif;
+    --head:'Syne',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(124,58,237,.18),transparent 30%),
+        radial-gradient(circle at 85% 25%,rgba(236,72,153,.12),transparent 30%),
+        radial-gradient(circle at 50% 100%,rgba(37,99,235,.12),transparent 35%),
+        var(--bg);
+    color:var(--white);
+    font-family:var(--font);
+}
+
+button,a{font:inherit;}
+button{cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.layout{min-height:100vh;}
+
+.sidebar{
+    position:fixed;left:0;top:0;bottom:0;width:260px;
+    padding:24px 16px;
+    background:rgba(5,7,18,.92);
+    border-right:1px solid var(--border);
+    backdrop-filter:blur(25px);z-index:100;
+    display:flex;flex-direction:column;
+}
+
+.logo{display:flex;align-items:center;gap:11px;padding:4px 8px 20px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.logo-icon{width:39px;height:39px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 0 25px rgba(139,92,246,.45);font-size:20px;}
+.logo-title{font-family:var(--head);font-size:17px;font-weight:800;}
+.logo-sub{font-size:8px;letter-spacing:2px;color:#b794f4;margin-top:2px;}
+
+.section-label{color:#626b8b;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:15px 12px 7px;}
+
+.nav{display:flex;flex-direction:column;gap:4px;}
+.nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#9299b6;font-size:13px;transition:.2s;border:1px solid transparent;}
+.nav a:hover{color:white;background:rgba(255,255,255,.05);transform:translateX(2px);}
+.nav a.active{color:#ddd0ff;background:linear-gradient(90deg,rgba(124,58,237,.27),rgba(124,58,237,.06));border:1px solid rgba(139,92,246,.25);}
+.nav-icon{width:20px;text-align:center;font-size:16px;}
+
+.profile{margin-top:auto;border-top:1px solid var(--border);padding-top:15px;}
+.profile-box{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.025);}
+.avatar{width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#ec4899);font-weight:800;}
+.profile-name{font-size:12px;font-weight:700;}
+.profile-role{color:#727b99;font-size:10px;margin-top:2px;}
+
+.main{margin-left:260px;padding:30px;max-width:1600px;}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px;}
+.welcome h1{font-family:var(--head);font-size:28px;font-weight:800;}
+.gradient{background:linear-gradient(90deg,#c084fc,#f472b6,#60a5fa);-webkit-background-clip:text;color:transparent;}
+.welcome p{margin-top:6px;color:var(--muted);font-size:13px;}
+
+.top-actions{display:flex;align-items:center;gap:12px;}
+
+.search-box{position:relative;}
+.search-box input{width:320px;height:40px;padding:0 40px 0 14px;border:1px solid rgba(139,92,246,0.22);border-radius:10px;background:rgba(16,19,42,0.85);color:white;font-size:13px;}
+.search-box input:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(139,92,246,0.12);}
+.search-box svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#6f7898;}
+
+.primary-btn{border:0;color:white;padding:12px 19px;border-radius:12px;font-weight:800;background:linear-gradient(105deg,#7c3aed,#a855f7,#ec4899);box-shadow:0 0 25px rgba(139,92,246,.35);transition:.2s;}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 35px rgba(139,92,246,.5);}
+.secondary-btn{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:white;border-radius:11px;padding:11px 17px;font-weight:700;transition:.2s;}
+.secondary-btn:hover{background:rgba(255,255,255,.08);}
+
+/* =====================================================
+   FILTER BAR
+===================================================== */
+
+.filter-bar{
+    display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:16px;
+    border:1px solid var(--border);border-radius:14px;background:var(--panel);
+}
+
+.filter-group{display:flex;align-items:center;gap:8px;}
+.filter-group label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;}
+.filter-group select{
+    height:36px;padding:0 12px;border:1px solid rgba(139,92,246,0.2);border-radius:8px;background:rgba(16,19,42,0.85);color:white;font-size:12px;min-width:160px;
+}
+.filter-group select:focus{border-color:#a855f7;outline:none;box-shadow:0 0 0 2px rgba(139,92,246,0.15);}
+
+/* =====================================================
+   JOB STATS
+===================================================== */
+
+.job-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+.j-stat{padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--panel);text-align:center;}
+.j-stat-value{font-family:var(--head);font-size:24px;font-weight:800;}
+.j-stat-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;}
+
+/* =====================================================
+   JOB CARDS GRID
+===================================================== */
+
+.jobs-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(380px,1fr));
+    gap:18px;
+}
+
+.job-card{
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:var(--panel);
+    padding:20px;
+    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+
+.job-card:hover{
+    border-color:rgba(139,92,246,.3);
+    transform:translateY(-2px);
+    box-shadow:0 14px 35px rgba(0,0,0,.22);
+}
+
+.job-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:12px;
+}
+
+.job-title-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:1;
+}
+
+.job-title{
+    font-family:var(--head);
+    font-size:16px;
+    font-weight:800;
+}
+
+.job-status{
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.status-open{background:rgba(34,211,238,.2);color:#22d3ee;}
+.status-closed{background:rgba(148,163,184,.2);color:#94a3b8;}
+.status-draft{background:rgba(251,191,36,.2);color:#fbbf24;}
+.status-on-hold{background:rgba(236,72,153,.2);color:#f472b6;}
+
+.job-meta{
+    display:flex;
+    gap:16px;
+    margin-bottom:16px;
+    color:var(--muted);
+    font-size:11px;
+    flex-wrap:wrap;
+}
+
+.job-meta-item{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.job-stats-row{
+    display:flex;
+    gap:20px;
+    margin-bottom:16px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+}
+
+.job-stat-item{
+    flex:1;
+    text-align:center;
+}
+
+.job-stat-value{
+    font-family:var(--head);
+    font-size:20px;
+    font-weight:800;
+}
+
+.job-stat-label{
+    color:var(--muted);
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-top:2px;
+}
+
+.job-actions{
+    display:flex;
+    gap:8px;
+}
+
+.job-action-btn{
+    flex:1;
+    padding:10px 16px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.job-action-btn.primary{
+    background:linear-gradient(135deg,#7c3aed,#a855f7);
+    border:none;
+    color:white;
+}
+
+.job-action-btn.secondary{
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+    color:var(--white);
+}
+
+.job-action-btn:hover{
+    transform:translateY(-1px);
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-state{
+    grid-column:1/-1;
+    min-height:400px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    border:1px dashed rgba(139,92,246,.2);
+    border-radius:14px;
+    color:#7f88a8;
+    background:rgba(139,92,246,.025);
+    padding:40px;
+}
+
+.empty-state strong{color:#d9dcf0;margin-bottom:8px;display:block;font-size:18px;}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal-overlay{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;visibility:hidden;transition:.3s;
+}
+.modal-overlay.open{opacity:1;visibility:visible;}
+.modal{width:100%;max-width:700px;max-height:90vh;overflow-y:auto;
+    border:1px solid rgba(168,85,247,.3);border-radius:20px;
+    background:linear-gradient(145deg,rgba(6,9,25,.95),rgba(14,12,35,.93));
+    box-shadow:0 25px 90px rgba(0,0,0,.58),0 0 55px rgba(139,92,246,.18);
+    transform:translateY(20px);transition:.3s;
+}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);}
+.modal-title{font-family:var(--head);font-size:20px;}
+.modal-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.2s;}
+.modal-close:hover{border-color:var(--red);color:var(--red);}
+.modal-body{padding:24px;}
+.modal-footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--border);}
+
+.form-row{display:flex;gap:16px;}
+.form-row .form-group{flex:1;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;margin-bottom:6px;color:#9da5c5;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{
+    width:100%;height:44px;padding:0 12px;border:1px solid rgba(139,92,246,0.2);border-radius:10px;background:rgba(16,19,42,0.85);color:white;font-size:13px;
+}
+.form-group textarea{min-height:100px;resize:vertical;padding:12px;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#a855f7;outline:none;box-shadow:0 0 0 2px rgba(139,92,246,0.15);}
+
+.requirements-list{display:flex;flex-direction:column;gap:8px;}
+.requirement-item{display:flex;gap:8px;}
+.requirement-item input{flex:1;height:40px;padding:0 12px;border:1px solid rgba(139,92,246,0.2);border-radius:8px;background:rgba(16,19,42,0.85);color:white;font-size:13px;}
+.requirement-item button{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted);display:flex;align-items:center;justify-content:center;transition:.2s;}
+.requirement-item button:hover{border-color:var(--red);color:var(--red);}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+#toast{position:fixed;top:22px;left:50%;transform:translate(-50%,-100px);padding:12px 20px;border-radius:12px;background:rgba(15,18,40,.95);border:1px solid rgba(139,92,246,.35);box-shadow:0 15px 40px rgba(0,0,0,.4);font-size:12px;font-weight:700;z-index:9999;opacity:0;transition:.35s;}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#toast.error{border-color:#fb7185;}
+#toast.success{border-color:#34d399;}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+.mobile-button{display:none;}
+@media(max-width:1200px){
+    .jobs-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));}
+}
+@media(max-width:900px){
+    .sidebar{transform:translateX(-100%);transition:.3s;}
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;padding:20px;}
+    .mobile-button{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.04);color:white;}
+    .topbar{align-items:flex-start;}
+    .search-box input{width:180px;}
+}
+@media(max-width:600px){
+    .main{padding:15px;}
+    .job-stats{grid-template-columns:1fr 1fr;}
+    .jobs-grid{grid-template-columns:1fr;}
+    .form-row{flex-direction:column;gap:0;}
+    .job-actions{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<div class="layout">
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <div>
+            <div class="logo-title">InterviewAI</div>
+            <div class="logo-sub">HR PORTAL</div>
+        </div>
+    </div>
+
+    <div class="section-label">Workspace</div>
+    <nav class="nav">
+        <a href="hr-dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+        <a href="hr-candidates.html"><span class="nav-icon">👥</span>Candidates</a>
+        <a href="hr-jobs.html" class="active"><span class="nav-icon">💼</span>Job Openings</a>
+        <a href="hr-schedule.html"><span class="nav-icon">📅</span>Interview Schedule</a>
+        <a href="hr-interview-room.html"><span class="nav-icon">🎙️</span>Interview Room</a>
+        <a href="hr-evaluations.html"><span class="nav-icon">📝</span>Evaluations</a>
+        <a href="hr-reports.html"><span class="nav-icon">📈</span>Reports</a>
+    </nav>
+
+    <div class="section-label">Account</div>
+    <nav class="nav">
+        <a href="hr-settings.html"><span class="nav-icon">⚙️</span>Settings</a>
+    </nav>
+
+    <div class="profile">
+        <div class="profile-box">
+            <div class="avatar" id="hr-avatar">H</div>
+            <div>
+                <div class="profile-name" id="hr-user-name">HR User</div>
+                <div class="profile-role" id="hr-user-role">Recruiter</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+    <div class="topbar">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+            <button class="mobile-button" onclick="toggleSidebar()">☰</button>
+            <div class="welcome">
+                <h1>Job <span class="gradient">Openings</span></h1>
+                <p>Create, manage, and track your job positions</p>
+            </div>
+        </div>
+        <div class="top-actions">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Search jobs..." id="searchInput">
+            </div>
+            <button class="primary-btn" onclick="openJobModal()">
+                💼 Create Job
+            </button>
+        </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label>Status</label>
+            <select id="statusFilter" onchange="applyFilters()">
+                <option value="">All Statuses</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+                <option value="draft">Draft</option>
+                <option value="on-hold">On Hold</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Department</label>
+            <select id="deptFilter" onchange="applyFilters()">
+                <option value="">All Departments</option>
+                <option value="engineering">Engineering</option>
+                <option value="product">Product</option>
+                <option value="design">Design</option>
+                <option value="marketing">Marketing</option>
+                <option value="sales">Sales</option>
+                <option value="operations">Operations</option>
+            </select>
+        </div>
+        <button class="secondary-btn" style="margin-left:auto;padding:8px 16px;font-size:11px;" onclick="clearFilters()">Clear Filters</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="job-stats">
+        <div class="j-stat"><div class="j-stat-value" id="statTotalJobs">0</div><div class="j-stat-label">Total Jobs</div></div>
+        <div class="j-stat"><div class="j-stat-value" id="statOpenJobs">0</div><div class="j-stat-label">Open</div></div>
+        <div class="j-stat"><div class="j-stat-value" id="statTotalApplications">0</div><div class="j-stat-label">Applications</div></div>
+        <div class="j-stat"><div class="j-stat-value" id="statTotalHired">0</div><div class="j-stat-label">Hired</div></div>
+    </div>
+
+    <!-- JOBS GRID -->
+    <div class="jobs-grid" id="jobsGrid">
+        <div class="empty-state" id="emptyState">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 10v6"></path>
+                <path d="M6 10v6"></path>
+                <path d="M6 14v6"></path>
+                <path d="M10 14h8"></path>
+                <path d="M6 18h18"></path>
+            </svg>
+            <strong>No job openings yet</strong>
+            <p style="font-size:12px;margin-top:4px;">Create your first job opening to start receiving applications</p>
+            <button class="primary-btn" style="margin-top:16px;width:auto;" onclick="openJobModal()">Create Job Opening</button>
+        </div>
+    </div>
+
+</main>
+</div>
+
+<!-- =====================================================
+     JOB MODAL
+===================================================== -->
+
+<div class="modal-overlay" id="jobModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title" id="jobModalTitle">Create Job Opening</h2>
+            <button class="modal-close" onclick="closeJobModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <form id="jobForm" class="modal-body">
+            <input type="hidden" id="jobId">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Job Title *</label>
+                    <input type="text" id="jobTitle" required placeholder="Senior Software Engineer">
+                </div>
+                <div class="form-group">
+                    <label>Department *</label>
+                    <select id="jobDepartment" required>
+                        <option value="">Select department</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="product">Product</option>
+                        <option value="design">Design</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="sales">Sales</option>
+                        <option value="operations">Operations</option>
+                        <option value="hr">Human Resources</option>
+                        <option value="finance">Finance</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="jobLocation" placeholder="San Francisco, CA / Remote">
+                </div>
+                <div class="form-group">
+                    <label>Employment Type</label>
+                    <select id="jobType">
+                        <option value="full-time">Full-time</option>
+                        <option value="part-time">Part-time</option>
+                        <option value="contract">Contract</option>
+                        <option value="internship">Internship</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Experience Level</label>
+                    <select id="jobExperience">
+                        <option value="entry">Entry Level (0-2 years)</option>
+                        <option value="mid">Mid Level (2-5 years)</option>
+                        <option value="senior">Senior (5-8 years)</option>
+                        <option value="lead">Lead/Principal (8+ years)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="jobStatus">
+                        <option value="draft">Draft</option>
+                        <option value="open">Open</option>
+                        <option value="on-hold">On Hold</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Salary Range (Annual)</label>
+                <div class="form-row">
+                    <div class="form-group" style="margin:0;">
+                        <label style="font-size:10px;">Min</label>
+                        <input type="number" id="salaryMin" placeholder="100000" step="1000">
+                    </div>
+                    <div class="form-group" style="margin:0;">
+                        <label style="font-size:10px;">Max</label>
+                        <input type="number" id="salaryMax" placeholder="180000" step="1000">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Job Description *</label>
+                <textarea id="jobDescription" required placeholder="Describe the role, responsibilities, and what the candidate will be working on..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Requirements</label>
+                <div class="requirements-list" id="requirementsList">
+                    <div class="requirement-item">
+                        <input type="text" placeholder="e.g., 5+ years React experience" class="req-input">
+                        <button type="button" onclick="this.parentElement.remove()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                    </div>
+                </div>
+                <button type="button" class="secondary-btn" style="margin-top:8px;width:auto;" onclick="addRequirement()">+ Add Requirement</button>
+            </div>
+            <div class="form-group">
+                <label>Benefits & Perks</label>
+                <textarea id="jobBenefits" placeholder="Health insurance, 401k, remote work, learning budget, etc."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="secondary-btn" onclick="closeJobModal()">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveJobBtn">Save Job</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+<script src="hr-auth.js"></script>
+<script>
+/* =====================================================
+   HR JOBS — DATA & RENDERING
+   ===================================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDUFMHq2wIWsleGnt4e47G_Jq-Yc_hD4NM",
+    authDomain: "ai-personal-interview-28bb5.firebaseapp.com",
+    projectId: "ai-personal-interview-28bb5",
+    storageBucket: "ai-personal-interview-28bb5.firebasestorage.app",
+    messagingSenderId: "485537566038",
+    appId: "1:485537566038:web:6415da72123dd942ef9af7"
+};
+
+const API_BASE = "/api/hr";
+
+let auth = null;
+let allJobs = [];
+let currentFilters = {status: '', department: '', search: ''};
+
+try {firebase.initializeApp(firebaseConfig);auth = firebase.auth();}catch(e){console.error(e);}
+
+/* =====================================================
+   INIT
+   ===================================================== */
+
+async function initJobs() {
+    const authorized = await window.HRAuth.initPage([window.HRAuth.PERMISSIONS.JOB_READ]);
+    if (!authorized) return;
+
+    await loadJobs();
+    setupEventListeners();
+}
+
+document.addEventListener('DOMContentLoaded', initJobs);
+
+function setupEventListeners() {
+    document.getElementById('searchInput').addEventListener('input', debounceApplyFilters);
+    document.getElementById('jobForm').addEventListener('submit', saveJob);
+}
+
+function debounceApplyFilters() {
+    clearTimeout(window.debounceTimer);
+    window.debounceTimer = setTimeout(applyFilters, 300);
+}
+
+/* =====================================================
+   DATA LOADING
+   ===================================================== */
+
+async function loadJobs() {
+    try {
+        const token = await getToken();
+        const params = new URLSearchParams(currentFilters);
+        params.append('limit', '100');
+
+        const res = await fetch(API_BASE + '/jobs?' + params, {headers: authHeaders(token)});
+        if (res.ok) {
+            allJobs = await res.json();
+            renderJobs(allJobs);
+            renderStats(allJobs);
+        }
+    } catch (e) {console.error(e);}
+}
+
+/* =====================================================
+   RENDER
+   ===================================================== */
+
+function renderJobs(jobs) {
+    const grid = document.getElementById('jobsGrid');
+    const emptyState = document.getElementById('emptyState');
+
+    if (!jobs || jobs.length === 0) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'flex';
+        return;
+    }
+
+    emptyState.style.display = 'none';
+
+    grid.innerHTML = jobs.map(job => `
+        <div class="job-card">
+            <div class="job-header">
+                <div class="job-title-row">
+                    <div class="job-title">${escapeHTML(job.title)}</div>
+                    <span class="job-status status-${(job.status||'draft').toLowerCase()}">${formatStatus(job.status)}</span>
+                </div>
+            </div>
+            <div class="job-meta">
+                <span class="job-meta-item">📍 ${escapeHTML(job.location || 'Remote')}</span>
+                <span class="job-meta-item">🏢 ${escapeHTML(job.department || 'General')}</span>
+                <span class="job-meta-item">💼 ${escapeHTML(job.employmentType || 'Full-time')}</span>
+                <span class="job-meta-item">📊 ${escapeHTML(job.experienceLevel || 'Mid')}</span>
+            </div>
+            ${job.salaryMin || job.salaryMax ? `
+            <div class="job-meta" style="color:var(--green);">
+                <span class="job-meta-item">💰 $${formatNumber(job.salaryMin)} - $${formatNumber(job.salaryMax)}</span>
+            </div>
+            ` : ''}
+            <div class="job-stats-row">
+                <div class="job-stat-item">
+                    <div class="job-stat-value">${job.applications || 0}</div>
+                    <div class="job-stat-label">Applications</div>
+                </div>
+                <div class="job-stat-item">
+                    <div class="job-stat-value">${job.interviews || 0}</div>
+                    <div class="job-stat-label">Interviews</div>
+                </div>
+                <div class="job-stat-item">
+                    <div class="job-stat-value">${job.hired || 0}</div>
+                    <div class="job-stat-label">Hired</div>
+                </div>
+            </div>
+            <div class="job-actions">
+                <button class="job-action-btn secondary" onclick="editJob('${job.id}')">Edit</button>
+                <button class="job-action-btn secondary" onclick="viewJobDetails('${job.id}')">View</button>
+                <button class="job-action-btn primary" onclick="duplicateJob('${job.id}')">Duplicate</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderStats(jobs) {
+    const total = jobs.length;
+    const open = jobs.filter(j => j.status === 'open').length;
+    const totalApps = jobs.reduce((sum, j) => sum + (j.applications || 0), 0);
+    const totalHired = jobs.reduce((sum, j) => sum + (j.hired || 0), 0);
+
+    animateNumber('statTotalJobs', total);
+    animateNumber('statOpenJobs', open);
+    animateNumber('statTotalApplications', totalApps);
+    animateNumber('statTotalHired', totalHired);
+}
+
+function applyFilters() {
+    currentFilters.status = document.getElementById('statusFilter').value;
+    currentFilters.department = document.getElementById('deptFilter').value;
+    currentFilters.search = document.getElementById('searchInput').value.toLowerCase();
+    loadJobs();
+}
+
+function clearFilters() {
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('deptFilter').value = '';
+    document.getElementById('searchInput').value = '';
+    currentFilters = {status: '', department: '', search: ''};
+    loadJobs();
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+
+function openJobModal() {
+    document.getElementById('jobModalTitle').textContent = 'Create Job Opening';
+    document.getElementById('jobForm').reset();
+    document.getElementById('jobId').value = '';
+    document.getElementById('requirementsList').innerHTML = `
+        <div class="requirement-item">
+            <input type="text" placeholder="e.g., 5+ years React experience" class="req-input">
+            <button type="button" onclick="this.parentElement.remove()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        </div>
+    `;
+    document.getElementById('jobModal').classList.add('open');
+}
+
+function closeJobModal() {
+    document.getElementById('jobModal').classList.remove('open');
+}
+
+function editJob(id) {
+    const job = allJobs.find(j => j.id === id);
+    if (!job) return;
+
+    document.getElementById('jobModalTitle').textContent = 'Edit Job Opening';
+    document.getElementById('jobId').value = id;
+    document.getElementById('jobTitle').value = job.title || '';
+    document.getElementById('jobDepartment').value = job.department || '';
+    document.getElementById('jobLocation').value = job.location || '';
+    document.getElementById('jobType').value = job.employmentType || 'full-time';
+    document.getElementById('jobExperience').value = job.experienceLevel || 'mid';
+    document.getElementById('jobStatus').value = job.status || 'draft';
+    document.getElementById('salaryMin').value = job.salaryMin || '';
+    document.getElementById('salaryMax').value = job.salaryMax || '';
+    document.getElementById('jobDescription').value = job.description || '';
+    document.getElementById('jobBenefits').value = job.benefits || '';
+
+    const reqList = document.getElementById('requirementsList');
+    reqList.innerHTML = '';
+    (job.requirements || []).forEach(req => {
+        addRequirement(req, reqList);
+    });
+    if (!job.requirements || job.requirements.length === 0) {
+        addRequirement('', reqList);
+    }
+
+    document.getElementById('jobModal').classList.add('open');
+}
+
+function addRequirement(value = '', container = document.getElementById('requirementsList')) {
+    const div = document.createElement('div');
+    div.className = 'requirement-item';
+    div.innerHTML = `
+        <input type="text" class="req-input" placeholder="e.g., 5+ years React experience" value="${escapeHTML(value)}">
+        <button type="button" onclick="this.parentElement.remove()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    `;
+    container.appendChild(div);
+}
+
+async function saveJob(e) {
+    e.preventDefault();
+    const id = document.getElementById('jobId').value;
+    const isEdit = !!id;
+
+    const requirements = Array.from(document.querySelectorAll('.req-input'))
+        .map(input => input.value.trim())
+        .filter(v => v);
+
+    const data = {
+        title: document.getElementById('jobTitle').value.trim(),
+        department: document.getElementById('jobDepartment').value,
+        location: document.getElementById('jobLocation').value.trim(),
+        employmentType: document.getElementById('jobType').value,
+        experienceLevel: document.getElementById('jobExperience').value,
+        status: document.getElementById('jobStatus').value,
+        salaryMin: parseInt(document.getElementById('salaryMin').value) || null,
+        salaryMax: parseInt(document.getElementById('salaryMax').value) || null,
+        description: document.getElementById('jobDescription').value.trim(),
+        requirements,
+        benefits: document.getElementById('jobBenefits').value.trim()
+    };
+
+    if (!data.title || !data.department || !data.description) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+
+    const btn = document.getElementById('saveJobBtn');
+    const original = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Saving...';
+
+    try {
+        const token = await getToken();
+        const endpoint = isEdit ? API_BASE + '/jobs/' + id : API_BASE + '/jobs';
+        const method = isEdit ? 'PUT' : 'POST';
+
+        const res = await fetch(endpoint, {
+            method, headers: {...authHeaders(token), 'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+
+        if (!res.ok) throw new Error('Save failed');
+
+        showToast(isEdit ? 'Job updated' : 'Job created', 'success');
+        closeJobModal();
+        loadJobs();
+    } catch (e) {
+        console.error(e);
+        showToast('Failed to save job', 'error');
+    } finally {
+        btn.disabled = false; btn.innerHTML = original;
+    }
+}
+
+function viewJobDetails(id) {
+    showToast('Job details view coming soon', 'info');
+}
+
+function duplicateJob(id) {
+    showToast('Duplicate feature coming soon', 'info');
+}
+
+/* =====================================================
+   HELPERS
+   ===================================================== */
+
+async function getToken() {
+    if (auth && auth.currentUser) return await auth.currentUser.getIdToken();
+    return '';
+}
+
+function authHeaders(token) {
+    return {
+        'Authorization': 'Bearer ' + token,
+        'X-Organization-ID': window.HRAuth.getOrganizationId()
+    };
+}
+
+function escapeHTML(str) {if(!str)return'';return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
+function formatStatus(s) {const l={'open':'Open','closed':'Closed','draft':'Draft','on-hold':'On Hold'};return l[s]||s;}
+function formatNumber(n) {if(!n)return'0';return n.toLocaleString();}
+
+function animateNumber(id, target) {const el=document.getElementById(id);if(!el)return;let c=0,s=20,i=target/s,n=0;const t=setInterval(()=>{c+=i;if(++n>=s){c=target;clearInterval(t);}el.textContent=Math.round(c).toLocaleString();},30);}
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+function showToast(msg,type='info'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+(type==='error'?'error':type==='success'?'success':'');setTimeout(()=>t.className='toast',3000);}
+</script>
+</body>
+</html>
