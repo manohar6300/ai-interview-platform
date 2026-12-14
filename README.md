@@ -24,6 +24,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 - ✅ **Interview Room** - 3-panel workspace (candidate, questions, notes/evaluation)
 - ✅ **Evaluations** - Scorecards, AI analysis, hiring recommendations
 - ✅ **Reports** - Funnel, time-to-hire, conversion rates, interviewer workload
+- ✅ **Settings** - Profile, notifications, appearance, team, security, integrations, billing
 
 ## 🏗️ Architecture
 
@@ -52,6 +53,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 │   ├── hr-interview-room.html # Live interview workspace
 │   ├── hr-evaluations.html  # Assessment review
 │   ├── hr-reports.html      # Analytics & export
+│   ├── hr-settings.html     # Configuration
 │   └── hr-auth.js           # Shared auth module
 │
 ├── Backend
