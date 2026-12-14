@@ -20,6 +20,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 - ✅ **Dashboard** - KPI cards, recruitment pipeline, AI insights
 - ✅ **Candidate Management** - CRUD, profiles, resumes, status tracking
 - ✅ **Job Openings** - Create, manage, track performance
+- ✅ **Interview Scheduling** - Calendar (month/week/list), conflict detection
 
 ## 🏗️ Architecture
 
@@ -44,6 +45,7 @@ A premium anime-inspired AI-powered recruitment platform with dual portals:
 │   ├── hr-dashboard.html    # Command center
 │   ├── hr-candidates.html   # Candidate management
 │   ├── hr-jobs.html         # Job openings
+│   ├── hr-schedule.html     # Interview calendar
 │   └── hr-auth.js           # Shared auth module
 │
 ├── Backend
@@ -237,6 +239,7 @@ Interview 1──M Evaluations
 | 2 | ✅ | HR Dashboard |
 | 3 | ✅ | Candidate Management |
 | 4 | ✅ | Job Management |
+| 5 | ✅ | Interview Scheduling |
 
 ## 🤝 Contributing
 

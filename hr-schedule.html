@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewAI HR — Interview Schedule</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#050712;
+    --bg2:#0a0d1d;
+    --panel:rgba(15,18,40,.78);
+    --panel2:rgba(19,23,50,.9);
+    --border:rgba(255,255,255,.09);
+    --purple:#8b5cf6;
+    --violet:#a855f7;
+    --pink:#ec4899;
+    --blue:#38bdf8;
+    --cyan:#22d3ee;
+    --green:#34d399;
+    --yellow:#fbbf24;
+    --red:#fb7185;
+    --white:#f8fafc;
+    --muted:#8f98b8;
+    --font:'Inter',sans-serif;
+    --head:'Syne',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(124,58,237,.18),transparent 30%),
+        radial-gradient(circle at 85% 25%,rgba(236,72,153,.12),transparent 30%),
+        radial-gradient(circle at 50% 100%,rgba(37,99,235,.12),transparent 35%),
+        var(--bg);
+    color:var(--white);
+    font-family:var(--font);
+}
+
+button,a{font:inherit;}
+button{cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.layout{min-height:100vh;display:flex;}
+
+.sidebar{
+    position:fixed;left:0;top:0;bottom:0;width:260px;
+    padding:24px 16px;
+    background:rgba(5,7,18,.92);
+    border-right:1px solid var(--border);
+    backdrop-filter:blur(25px);z-index:100;
+    display:flex;flex-direction:column;
+}
+
+.logo{display:flex;align-items:center;gap:11px;padding:4px 8px 20px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.logo-icon{width:39px;height:39px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 0 25px rgba(139,92,246,.45);font-size:20px;}
+.logo-title{font-family:var(--head);font-size:17px;font-weight:800;}
+.logo-sub{font-size:8px;letter-spacing:2px;color:#b794f4;margin-top:2px;}
+
+.section-label{color:#626b8b;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:15px 12px 7px;}
+
+.nav{display:flex;flex-direction:column;gap:4px;}
+.nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#9299b6;font-size:13px;transition:.2s;border:1px solid transparent;}
+.nav a:hover{color:white;background:rgba(255,255,255,.05);transform:translateX(2px);}
+.nav a.active{color:#ddd0ff;background:linear-gradient(90deg,rgba(124,58,237,.27),rgba(124,58,237,.06));border:1px solid rgba(139,92,246,.25);}
+.nav-icon{width:20px;text-align:center;font-size:16px;}
+
+.profile{margin-top:auto;border-top:1px solid var(--border);padding-top:15px;}
+.profile-box{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.025);}
+.avatar{width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#ec4899);font-weight:800;}
+.profile-name{font-size:12px;font-weight:700;}
+.profile-role{color:#727b99;font-size:10px;margin-top:2px;}
+
+.main{margin-left:260px;padding:30px;max-width:1600px;flex:1;}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px;}
+.welcome h1{font-family:var(--head);font-size:28px;font-weight:800;}
+.gradient{background:linear-gradient(90deg,#c084fc,#f472b6,#60a5fa);-webkit-background-clip:text;color:transparent;}
+.welcome p{margin-top:6px;color:var(--muted);font-size:13px;}
+
+.top-actions{display:flex;align-items:center;gap:12px;}
+
+.search-box{position:relative;}
+.search-box input{width:320px;height:40px;padding:0 40px 0 14px;border:1px solid rgba(139,92,246,0.22);border-radius:10px;background:rgba(16,19,42,0.85);color:white;font-size:13px;}
+.search-box input:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(139,92,246,0.12);}
+.search-box svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#6f7898;}
+
+.primary-btn{border:0;color:white;padding:12px 19px;border-radius:12px;font-weight:800;background:linear-gradient(105deg,#7c3aed,#a855f7,#ec4899);box-shadow:0 0 25px rgba(139,92,246,.35);transition:.2s;}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 35px rgba(139,92,246,.5);}
+.secondary-btn{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:white;border-radius:11px;padding:11px 17px;font-weight:700;transition:.2s;}
+.secondary-btn:hover{background:rgba(255,255,255,.08);}
+
+/* =====================================================
+   CALENDAR TOOLBAR
+===================================================== */
+
+.calendar-toolbar{
+    display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:16px;
+    border:1px solid var(--border);border-radius:14px;background:var(--panel);
+}
+
+.view-btn{
+    padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;
+    border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted);transition:.2s;
+}
+.view-btn:hover{border-color:var(--violet);color:var(--violet);}
+.view-btn.active{background:linear-gradient(135deg,#7c3aed,#a855f7);border-color:transparent;color:white;}
+
+.nav-btn{
+    width:40px;height:40px;border-radius:10px;border:1px solid var(--border);
+    background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;color:var(--white);transition:.2s;
+}
+.nav-btn:hover{border-color:var(--violet);color:var(--violet);}
+
+.today-btn{
+    margin-left:auto;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;
+    background:linear-gradient(135deg,#7c3aed,#a855f7);border:none;color:white;transition:.2s;
+}
+.today-btn:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(139,92,246,.4);}
+
+/* =====================================================
+   CALENDAR GRID
+===================================================== */
+
+.calendar-container{
+    border:1px solid var(--border);border-radius:16px;background:var(--panel);overflow:hidden;
+}
+
+.calendar-header{
+    display:grid;grid-template-columns:repeat(7,1fr);
+    border-bottom:1px solid var(--border);
+    background:rgba(255,255,255,.02);
+}
+
+.calendar-day-header{
+    padding:12px;text-align:center;font-size:11px;font-weight:800;
+    color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;
+}
+
+.calendar-grid{
+    display:grid;grid-template-columns:repeat(7,1fr);
+}
+
+.calendar-day{
+    min-height:120px;padding:8px;border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);background:var(--bg);
+    transition:background .15s;
+}
+.calendar-day:nth-child(7n){border-right:none;}
+.calendar-day.other-month{opacity:0.4;}
+.calendar-day.today{
+    background:rgba(139,92,246,.08);
+    border:1px solid rgba(139,92,246,.3);
+}
+
+.calendar-day-number{
+    font-size:13px;font-weight:700;margin-bottom:6px;
+}
+.calendar-day.today .calendar-day-number{
+    color:var(--violet);
+}
+
+.calendar-events{display:flex;flex-direction:column;gap:3px;}
+
+.calendar-event{
+    padding:4px 8px;border-radius:6px;font-size:10px;font-weight:600;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+    transition:transform .15s;
+}
+.calendar-event:hover{transform:scale(1.02);z-index:10;}
+
+.event-hr{background:rgba(139,92,246,.3);color:#c084fc;border:1px solid rgba(139,92,246,.5);}
+.event-technical{background:rgba(56,189,248,.3);color:#38bdf8;border:1px solid rgba(56,189,248,.5);}
+.event-coding{background:rgba(34,211,238,.3);color:#22d3ee;border:1px solid rgba(34,211,238,.5);}
+.event-system{background:rgba(236,72,153,.3);color:#f472b6;border:1px solid rgba(236,72,153,.5);}
+.event-behavioural{background:rgba(251,191,36,.3);color:#fbbf24;border:1px solid rgba(251,191,36,.5);}
+.event-managerial{background:rgba(168,85,247,.3);color:#a855f7;border:1px solid rgba(168,85,247,.5);}
+.event-final{background:rgba(251,113,133,.3);color:#fb7185;border:1px solid rgba(251,113,133,.5);}
+
+.calendar-event-more{
+    font-size:9px;color:var(--muted);text-align:center;padding:2px;
+}
+
+/* =====================================================
+   WEEK VIEW
+===================================================== */
+
+.week-view{
+    display:grid;grid-template-columns:60px repeat(7,1fr);
+    border:1px solid var(--border);border-radius:16px;background:var(--panel);overflow:hidden;
+}
+
+.time-column{
+    border-right:1px solid var(--border);background:rgba(255,255,255,.02);
+}
+
+.time-slot{
+    height:60px;padding:8px;border-bottom:1px solid var(--border);
+    font-size:11px;color:var(--muted);text-align:right;
+}
+
+.week-days{
+    display:grid;grid-template-columns:repeat(7,1fr);
+}
+
+.week-day-header{
+    padding:12px;text-align:center;border-bottom:1px solid var(--border);
+    background:rgba(255,255,255,.02);
+    font-size:12px;font-weight:700;
+}
+
+.week-day-column{
+    border-right:1px solid var(--border);min-height:600px;position:relative;
+}
+.week-day-column:last-child{border-right:none;}
+
+.week-event{
+    position:absolute;left:4px;right:4px;padding:6px 8px;
+    border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:5;
+    transition:transform .15s,box-shadow .15s;
+}
+.week-event:hover{transform:scale(1.02);box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:20;}
+
+/* =====================================================
+   INTERVIEW LIST (Side panel)
+===================================================== */
+
+.schedule-layout{
+    display:grid;grid-template-columns:1fr 380px;gap:18px;
+}
+
+@media(max-width:1100px){
+    .schedule-layout{grid-template-columns:1fr;}
+}
+
+.interview-list-panel{
+    border:1px solid var(--border);border-radius:16px;background:var(--panel);
+    max-height:calc(100vh - 200px);overflow-y:auto;
+}
+
+.panel-header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 20px;border-bottom:1px solid var(--border);
+}
+
+.panel-title{font-family:var(--head);font-size:16px;}
+
+.interview-list{padding:8px;}
+
+.list-event{
+    display:flex;gap:12px;padding:12px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.04);background:rgba(255,255,255,.02);
+    margin-bottom:8px;transition:.2s;cursor:pointer;
+}
+.list-event:hover{
+    border-color:rgba(139,92,246,.3);
+    background:rgba(139,92,246,.04);
+}
+
+.list-event-time{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-width:70px;padding:8px;border-radius:8px;
+    background:rgba(139,92,246,.15);color:var(--violet);
+}
+
+.list-event-time-value{font-family:var(--head);font-size:16px;font-weight:800;}
+.list-event-time-meridiem{font-size:9px;text-transform:uppercase;}
+
+.list-event-info{flex:1;min-width:0;}
+
+.list-event-candidate{font-weight:700;font-size:13px;margin-bottom:4px;}
+.list-event-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--muted);}
+
+.event-type-badge{
+    padding:2px 8px;border-radius:20px;font-size:8px;font-weight:800;text-transform:uppercase;
+}
+
+.type-hr{background:rgba(139,92,246,.2);color:#c084fc;}
+.type-technical{background:rgba(56,189,248,.2);color:#38bdf8;}
+.type-coding{background:rgba(34,211,238,.2);color:#22d3ee;}
+.type-system{background:rgba(236,72,153,.2);color:#f472b6;}
+.type-behavioural{background:rgba(251,191,36,.2);color:#fbbf24;}
+.type-managerial{background:rgba(168,85,247,.2);color:#a855f7;}
+.type-final{background:rgba(251,113,133,.2);color:#fb7185;}
+
+.list-event-interviewer{font-size:11px;color:#c084fc;margin-top:4px;}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal-overlay{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;visibility:hidden;transition:.3s;
+}
+.modal-overlay.open{opacity:1;visibility:visible;}
+.modal{width:100%;max-width:600px;max-height:90vh;overflow-y:auto;
+    border:1px solid rgba(168,85,247,.3);border-radius:20px;
+    background:linear-gradient(145deg,rgba(6,9,25,.95),rgba(14,12,35,.93));
+    box-shadow:0 25px 90px rgba(0,0,0,.58),0 0 55px rgba(139,92,246,.18);
+    transform:translateY(20px);transition:.3s;
+}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);}
+.modal-title{font-family:var(--head);font-size:20px;}
+.modal-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.2s;}
+.modal-close:hover{border-color:var(--red);color:var(--red);}
+.modal-body{padding:24px;}
+.modal-footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--border);}
+
+.form-row{display:flex;gap:16px;}
+.form-row .form-group{flex:1;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;margin-bottom:6px;color:#9da5c5;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{
+    width:100%;height:44px;padding:0 12px;border:1px solid rgba(139,92,246,0.2);border-radius:10px;background:rgba(16,19,42,0.85);color:white;font-size:13px;
+}
+.form-group textarea{min-height:100px;resize:vertical;padding:12px;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#a855f7;outline:none;box-shadow:0 0 0 2px rgba(139,92,246,0.15);}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-state{
+    grid-column:1/-1;
+    min-height:400px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    border:1px dashed rgba(139,92,246,.2);border-radius:14px;
+    color:#7f88a8;background:rgba(139,92,246,.025);padding:40px;
+}
+.empty-state strong{color:#d9dcf0;margin-bottom:8px;display:block;font-size:18px;}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+#toast{position:fixed;top:22px;left:50%;transform:translate(-50%,-100px);padding:12px 20px;border-radius:12px;background:rgba(15,18,40,.95);border:1px solid rgba(139,92,246,.35);box-shadow:0 15px 40px rgba(0,0,0,.4);font-size:12px;font-weight:700;z-index:9999;opacity:0;transition:.35s;}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#toast.error{border-color:#fb7185;}
+#toast.success{border-color:#34d399;}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+.mobile-button{display:none;}
+@media(max-width:1100px){
+    .interview-list-panel{position:sticky;top:20px;max-height:none;}
+}
+@media(max-width:900px){
+    .sidebar{transform:translateX(-100%);transition:.3s;}
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;padding:20px;}
+    .mobile-button{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.04);color:white;}
+    .topbar{align-items:flex-start;}
+    .search-box input{width:180px;}
+    .calendar-toolbar{flex-direction:column;align-items:stretch;}
+    .view-btn,.nav-btn,.today-btn{width:100%;justify-content:center;}
+    .today-btn{margin-left:0;}
+    .week-view{grid-template-columns:50px repeat(7,1fr);}
+}
+@media(max-width:600px){
+    .main{padding:15px;}
+    .calendar-day{min-height:80px;padding:4px;}
+    .week-view{display:none;}
+    .calendar-grid{display:none;}
+    .week-view{display:grid;}
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<div class="layout">
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar" id="sidebar">
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <div>
+            <div class="logo-title">InterviewAI</div>
+            <div class="logo-sub">HR PORTAL</div>
+        </div>
+    </div>
+
+    <div class="section-label">Workspace</div>
+    <nav class="nav">
+        <a href="hr-dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+        <a href="hr-candidates.html"><span class="nav-icon">👥</span>Candidates</a>
+        <a href="hr-jobs.html"><span class="nav-icon">💼</span>Job Openings</a>
+        <a href="hr-schedule.html" class="active"><span class="nav-icon">📅</span>Interview Schedule</a>
+        <a href="hr-interview-room.html"><span class="nav-icon">🎙️</span>Interview Room</a>
+        <a href="hr-evaluations.html"><span class="nav-icon">📝</span>Evaluations</a>
+        <a href="hr-reports.html"><span class="nav-icon">📈</span>Reports</a>
+    </nav>
+
+    <div class="section-label">Account</div>
+    <nav class="nav">
+        <a href="hr-settings.html"><span class="nav-icon">⚙️</span>Settings</a>
+    </nav>
+
+    <div class="profile">
+        <div class="profile-box">
+            <div class="avatar" id="hr-avatar">H</div>
+            <div>
+                <div class="profile-name" id="hr-user-name">HR User</div>
+                <div class="profile-role" id="hr-user-role">Recruiter</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+    <div class="topbar">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+            <button class="mobile-button" onclick="toggleSidebar()">☰</button>
+            <div class="welcome">
+                <h1>Interview <span class="gradient">Schedule</span></h1>
+                <p>Manage and coordinate all interview sessions</p>
+            </div>
+        </div>
+        <div class="top-actions">
+            <div class="search-box" style="display:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Search interviews..." id="searchInput">
+            </div>
+            <button class="primary-btn" onclick="openScheduleModal()">
+                📅 Schedule Interview
+            </button>
+        </div>
+    </div>
+
+    <!-- CALENDAR TOOLBAR -->
+    <div class="calendar-toolbar">
+        <div style="display:flex;gap:8px;">
+            <button class="view-btn active" data-view="month" onclick="switchView('month')">Month</button>
+            <button class="view-btn" data-view="week" onclick="switchView('week')">Week</button>
+            <button class="view-btn" data-view="list" onclick="switchView('list')">List</button>
+        </div>
+        <button class="nav-btn" onclick="navigateMonth(-1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+        <button class="nav-btn" onclick="navigateMonth(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        <button class="today-btn" onclick="goToToday()">Today</button>
+    </div>
+
+    <!-- SCHEDULE LAYOUT -->
+    <div class="schedule-layout">
+        <!-- CALENDAR -->
+        <div>
+            <!-- MONTH VIEW -->
+            <div class="calendar-container" id="monthView">
+                <div class="calendar-header">
+                    <div class="calendar-day-header">Sun</div>
+                    <div class="calendar-day-header">Mon</div>
+                    <div class="calendar-day-header">Tue</div>
+                    <div class="calendar-day-header">Wed</div>
+                    <div class="calendar-day-header">Thu</div>
+                    <div class="calendar-day-header">Fri</div>
+                    <div class="calendar-day-header">Sat</div>
+                </div>
+                <div class="calendar-grid" id="monthGrid"></div>
+            </div>
+
+            <!-- WEEK VIEW -->
+            <div class="week-view" id="weekView" style="display:none;">
+                <div class="time-column" id="timeColumn"></div>
+                <div class="week-days" id="weekGrid"></div>
+            </div>
+
+            <!-- LIST VIEW -->
+            <div id="listView" style="display:none;">
+                <div class="empty-state">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <strong>No interviews scheduled</strong>
+                    <p style="font-size:12px;margin-top:4px;">Switch to month view to schedule interviews</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERVIEW LIST PANEL -->
+        <div class="interview-list-panel" id="interviewListPanel">
+            <div class="panel-header">
+                <h3 class="panel-title">Upcoming Interviews</h3>
+                <span id="interviewCount" style="color:var(--muted);font-size:11px;">0 interviews</span>
+            </div>
+            <div class="interview-list" id="interviewList">
+                <div class="empty-state" style="min-height:200px;padding:20px;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <strong>No upcoming interviews</strong>
+                    <p style="font-size:11px;margin-top:4px;">Schedule your first interview</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</div>
+
+<!-- =====================================================
+     SCHEDULE MODAL
+===================================================== -->
+
+<div class="modal-overlay" id="scheduleModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title" id="scheduleModalTitle">Schedule Interview</h2>
+            <button class="modal-close" onclick="closeScheduleModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <form id="scheduleForm" class="modal-body">
+            <input type="hidden" id="scheduleId">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Candidate *</label>
+                    <select id="scheduleCandidate" required>
+                        <option value="">Select a candidate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Job Opening *</label>
+                    <select id="scheduleJob" required>
+                        <option value="">Select a job</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Interviewer *</label>
+                    <select id="scheduleInterviewer" required>
+                        <option value="">Select interviewer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Interview Type *</label>
+                    <select id="scheduleType" required>
+                        <option value="">Select type</option>
+                        <option value="hr">HR Round</option>
+                        <option value="technical">Technical Round</option>
+                        <option value="coding">Coding Round</option>
+                        <option value="system">System Design</option>
+                        <option value="behavioural">Behavioural Round</option>
+                        <option value="managerial">Managerial Round</option>
+                        <option value="final">Final Interview</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="scheduleDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Time *</label>
+                    <input type="time" id="scheduleTime" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Duration (minutes)</label>
+                    <select id="scheduleDuration">
+                        <option value="30">30</option>
+                        <option value="45">45</option>
+                        <option value="60" selected>60</option>
+                        <option value="90">90</option>
+                        <option value="120">120</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Timezone</label>
+                    <select id="scheduleTimezone">
+                        <option value="UTC">UTC</option>
+                        <option value="America/Los_Angeles">Pacific Time</option>
+                        <option value="America/Denver">Mountain Time</option>
+                        <option value="America/Chicago">Central Time</option>
+                        <option value="America/New_York">Eastern Time</option>
+                        <option value="Europe/London">London</option>
+                        <option value="Europe/Berlin">Berlin</option>
+                        <option value="Asia/Tokyo">Tokyo</option>
+                        <option value="Asia/Singapore">Singapore</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Instructions / Notes</label>
+                <textarea id="scheduleInstructions" placeholder="Interview instructions, meeting link, preparation materials..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="secondary-btn" onclick="closeScheduleModal()">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveScheduleBtn">Schedule Interview</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =====================================================
+     EVENT DETAIL MODAL
+===================================================== -->
+
+<div class="modal-overlay" id="eventDetailModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title" id="eventDetailTitle">Interview Details</h2>
+            <button class="modal-close" onclick="closeEventDetailModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="modal-body" id="eventDetailBody"></div>
+        <div class="modal-footer">
+            <button class="secondary-btn" onclick="closeEventDetailModal()">Close</button>
+            <button class="primary-btn" onclick="rescheduleEvent()">Reschedule</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+<script src="hr-auth.js"></script>
+<script>
+/* =====================================================
+   HR SCHEDULE — CALENDAR & SCHEDULING
+   ===================================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDUFMHq2wIWsleGnt4e47G_Jq-Yc_hD4NM",
+    authDomain: "ai-personal-interview-28bb5.firebaseapp.com",
+    projectId: "ai-personal-interview-28bb5",
+    storageBucket: "ai-personal-interview-28bb5.firebasestorage.app",
+    messagingSenderId: "485537566038",
+    appId: "1:485537566038:web:6415da72123dd942ef9af7"
+};
+
+const API_BASE = "/api/hr";
+
+let auth = null;
+let allInterviews = [];
+let allCandidates = [];
+let allJobs = [];
+let allInterviewers = [];
+let currentView = 'month';
+let currentDate = new Date();
+let selectedEvent = null;
+
+try {firebase.initializeApp(firebaseConfig);auth = firebase.auth();}catch(e){console.error(e);}
+
+/* =====================================================
+   INIT
+   ===================================================== */
+
+async function initSchedule() {
+    const authorized = await window.HRAuth.initPage([window.HRAuth.PERMISSIONS.INTERVIEW_SCHEDULE]);
+    if (!authorized) return;
+
+    await Promise.all([loadCandidates(), loadJobs(), loadInterviewers()]);
+    await loadInterviews();
+    setupEventListeners();
+    renderCalendar();
+}
+
+document.addEventListener('DOMContentLoaded', initSchedule);
+
+function setupEventListeners() {
+    document.getElementById('scheduleForm').addEventListener('submit', saveSchedule);
+    document.getElementById('scheduleDate').addEventListener('change', checkConflicts);
+    document.getElementById('scheduleTime').addEventListener('change', checkConflicts);
+    document.getElementById('scheduleInterviewer').addEventListener('change', checkConflicts);
+}
+
+/* =====================================================
+   DATA LOADING
+   ===================================================== */
+
+async function loadCandidates() {
+    try {
+        const token = await getToken();
+        const res = await fetch(API_BASE + '/candidates?limit=200', {headers: authHeaders(token)});
+        if (res.ok) allCandidates = await res.json();
+        populateSelect('scheduleCandidate', allCandidates, 'name');
+    } catch (e) {console.error(e);}
+}
+
+async function loadJobs() {
+    try {
+        const token = await getToken();
+        const res = await fetch(API_BASE + '/jobs?limit=100', {headers: authHeaders(token)});
+        if (res.ok) allJobs = await res.json();
+        populateSelect('scheduleJob', allJobs, 'title');
+    } catch (e) {console.error(e);}
+}
+
+async function loadInterviewers() {
+    try {
+        const token = await getToken();
+        const res = await fetch(API_BASE + '/interviewers', {headers: authHeaders(token)});
+        if (res.ok) {
+            allInterviewers = await res.json();
+        } else {
+            // Fallback: use HR users as interviewers
+            allInterviewers = [
+                {id: 'current', name: window.HRAuth.getUserName(), email: window.HRAuth.getUserEmail()}
+            ];
+        }
+        populateSelect('scheduleInterviewer', allInterviewers, 'name');
+    } catch (e) {console.error(e);}
+}
+
+async function loadInterviews() {
+    try {
+        const token = await getToken();
+        const res = await fetch(API_BASE + '/interviews?limit=500', {headers: authHeaders(token)});
+        if (res.ok) {
+            allInterviews = await res.json();
+            enrichInterviews();
+            renderCalendar();
+            renderInterviewList();
+        }
+    } catch (e) {console.error(e);}
+}
+
+function populateSelect(selectId, items, labelField) {
+    const select = document.getElementById(selectId);
+    const currentValue = select.value;
+    select.innerHTML = `<option value="">Select ${labelField.toLowerCase()}</option>` +
+        items.map(item => `<option value="${item.id}">${escapeHTML(item[labelField] || item.name)}</option>`).join('');
+    select.value = currentValue;
+}
+
+async function enrichInterviews() {
+    for (const interview of allInterviews) {
+        const candidate = allCandidates.find(c => c.id === interview.candidateId);
+        if (candidate) interview.candidateName = candidate.name;
+
+        const job = allJobs.find(j => j.id === interview.jobId);
+        if (job) interview.jobTitle = job.title;
+
+        const interviewer = allInterviewers.find(i => i.id === interview.interviewerId);
+        if (interviewer) interview.interviewerName = interviewer.name;
+    }
+}
+
+/* =====================================================
+   CALENDAR RENDERING
+   ===================================================== */
+
+function renderCalendar() {
+    if (currentView === 'month') {
+        renderMonthView();
+    } else if (currentView === 'week') {
+        renderWeekView();
+    }
+    renderInterviewList();
+}
+
+function renderMonthView() {
+    document.getElementById('monthView').style.display = 'block';
+    document.getElementById('weekView').style.display = 'none';
+    document.getElementById('listView').style.display = 'none';
+
+    const grid = document.getElementById('monthGrid');
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+    const today = new Date();
+    const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
+
+    let html = '';
+
+    // Previous month days
+    for (let i = firstDay - 1; i >= 0; i--) {
+        const day = daysInPrevMonth - i;
+        html += renderDayCell(day, month - 1, year, true);
+    }
+
+    // Current month days
+    for (let day = 1; day <= daysInMonth; day++) {
+        const isToday = isCurrentMonth && day === today.getDate();
+        html += renderDayCell(day, month, year, false, isToday);
+    }
+
+    // Next month days
+    const totalCells = firstDay + daysInMonth;
+    const nextMonthDays = (7 - (totalCells % 7)) % 7;
+    for (let day = 1; day <= nextMonthDays; day++) {
+        html += renderDayCell(day, month + 1, year, true);
+    }
+
+    grid.innerHTML = html;
+}
+
+function renderDayCell(day, month, year, otherMonth, isToday = false) {
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const dayEvents = allInterviews.filter(i => i.scheduledAt?.startsWith(dateStr));
+    const displayMonth = month < 0 ? 11 : month > 11 ? 0 : month;
+    const displayYear = month < 0 ? year - 1 : month > 11 ? year + 1 : year;
+
+    let eventsHtml = '';
+    dayEvents.slice(0, 3).forEach(ev => {
+        eventsHtml += `<div class="calendar-event event-${ev.type || 'technical'}" onclick="event.stopPropagation();openEventDetail('${ev.id}')">${escapeHTML(ev.candidateName || 'Candidate')} - ${formatTime(ev.scheduledAt)}</div>`;
+    });
+    if (dayEvents.length > 3) {
+        eventsHtml += `<div class="calendar-event-more">+${dayEvents.length - 3} more</div>`;
+    }
+
+    return `
+        <div class="calendar-day ${otherMonth ? 'other-month' : ''} ${isToday ? 'today' : ''}" onclick="selectDate('${dateStr}')">
+            <div class="calendar-day-number">${day}</div>
+            <div class="calendar-events">${eventsHtml}</div>
+        </div>
+    `;
+}
+
+function renderWeekView() {
+    document.getElementById('monthView').style.display = 'none';
+    document.getElementById('weekView').style.display = 'grid';
+    document.getElementById('listView').style.display = 'none';
+
+    // Time column
+    const timeCol = document.getElementById('timeColumn');
+    let timeHtml = '';
+    for (let h = 0; h < 24; h++) {
+        timeHtml += `<div class="time-slot">${String(h).padStart(2, '0')}:00</div>`;
+    }
+    timeCol.innerHTML = timeHtml;
+
+    // Week grid
+    const weekGrid = document.getElementById('weekGrid');
+    const startOfWeek = new Date(currentDate);
+    startOfWeek.setDate(currentDate.getDate() - currentDate.getDay());
+
+    let weekHtml = '';
+    for (let d = 0; d < 7; d++) {
+        const day = new Date(startOfWeek);
+        day.setDate(startOfWeek.getDate() + d);
+        const dateStr = day.toISOString().split('T')[0];
+        const isToday = day.toDateString() === new Date().toDateString();
+
+        weekHtml += `<div class="week-day-header ${isToday ? 'today' : ''}">${day.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'})}</div>`;
+    }
+
+    // Day columns with events
+    for (let d = 0; d < 7; d++) {
+        const day = new Date(startOfWeek);
+        day.setDate(startOfWeek.getDate() + d);
+        const dateStr = day.toISOString().split('T')[0];
+        const dayEvents = allInterviews.filter(i => i.scheduledAt?.startsWith(dateStr));
+
+        let colHtml = `<div class="week-day-column">`;
+        dayEvents.forEach(ev => {
+            const start = new Date(ev.scheduledAt);
+            const end = new Date(start.getTime() + (ev.duration || 60) * 60000);
+            const top = (start.getHours() * 60 + start.getMinutes()) / 60 * 60; // 60px per hour
+            const height = ((ev.duration || 60) / 60) * 60;
+
+            colHtml += `
+                <div class="week-event event-${ev.type || 'technical'}"
+                     style="top:${top}px;height:${height}px;"
+                     onclick="event.stopPropagation();openEventDetail('${ev.id}')">
+                    ${formatTime(ev.scheduledAt)} ${escapeHTML(ev.candidateName || 'Candidate')}
+                </div>
+            `;
+        });
+        colHtml += `</div>`;
+        weekHtml += colHtml;
+    }
+
+    weekGrid.innerHTML = weekHtml;
+}
+
+function renderInterviewList() {
+    const container = document.getElementById('interviewList');
+    const countEl = document.getElementById('interviewCount');
+
+    const upcoming = allInterviews
+        .filter(i => new Date(i.scheduledAt) >= new Date())
+        .sort((a, b) => new Date(a.scheduledAt) - new Date(b.scheduledAt));
+
+    countEl.textContent = `${upcoming.length} interview${upcoming.length !== 1 ? 's' : ''}`;
+
+    if (upcoming.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state" style="min-height:200px;padding:20px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <strong>No upcoming interviews</strong>
+                <p style="font-size:11px;margin-top:4px;">Schedule your first interview</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = upcoming.map(ev => `
+        <div class="list-event" onclick="openEventDetail('${ev.id}')">
+            <div class="list-event-time">
+                <div class="list-event-time-value">${formatTime(ev.scheduledAt)}</div>
+                <div class="list-event-time-meridiem">${formatMeridiem(ev.scheduledAt)}</div>
+            </div>
+            <div class="list-event-info">
+                <div class="list-event-candidate">${escapeHTML(ev.candidateName || 'Unknown Candidate')}</div>
+                <div class="list-event-meta">
+                    <span class="event-type-badge type-${(ev.type || 'technical').toLowerCase()}">${formatType(ev.type)}</span>
+                    <span>${escapeHTML(ev.jobTitle || 'General')}</span>
+                    <span>${formatDate(ev.scheduledAt)}</span>
+                </div>
+                <div class="list-event-interviewer">👤 ${escapeHTML(ev.interviewerName || 'TBD')}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+/* =====================================================
+   VIEW SWITCHING
+   ===================================================== */
+
+function switchView(view) {
+    currentView = view;
+    document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+    });
+    renderCalendar();
+}
+
+function navigateMonth(delta) {
+    currentDate.setMonth(currentDate.getMonth() + delta);
+    renderCalendar();
+}
+
+function goToToday() {
+    currentDate = new Date();
+    renderCalendar();
+}
+
+function selectDate(dateStr) {
+    // Open schedule modal with pre-filled date
+    openScheduleModal();
+    document.getElementById('scheduleDate').value = dateStr;
+}
+
+/* =====================================================
+   MODALS
+   ===================================================== */
+
+function openScheduleModal() {
+    document.getElementById('scheduleModalTitle').textContent = 'Schedule Interview';
+    document.getElementById('scheduleForm').reset();
+    document.getElementById('scheduleId').value = '';
+    document.getElementById('scheduleDate').valueAsDate = new Date();
+    document.getElementById('scheduleTime').value = '10:00';
+    document.getElementById('scheduleModal').classList.add('open');
+}
+
+function closeScheduleModal() {
+    document.getElementById('scheduleModal').classList.remove('open');
+}
+
+async function saveSchedule(e) {
+    e.preventDefault();
+
+    const id = document.getElementById('scheduleId').value;
+    const isEdit = !!id;
+
+    const date = document.getElementById('scheduleDate').value;
+    const time = document.getElementById('scheduleTime').value;
+    const scheduledAt = new Date(`${date}T${time}`).toISOString();
+
+    const data = {
+        candidateId: document.getElementById('scheduleCandidate').value,
+        jobId: document.getElementById('scheduleJob').value,
+        interviewerId: document.getElementById('scheduleInterviewer').value,
+        type: document.getElementById('scheduleType').value,
+        scheduledAt,
+        duration: parseInt(document.getElementById('scheduleDuration').value),
+        timezone: document.getElementById('scheduleTimezone').value,
+        instructions: document.getElementById('scheduleInstructions').value.trim(),
+        status: 'scheduled'
+    };
+
+    if (!data.candidateId || !data.jobId || !data.interviewerId || !data.type) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+
+    // Check conflicts
+    const hasConflict = await checkInterviewerConflict(data.interviewerId, scheduledAt, data.duration);
+    if (hasConflict && !confirm('This interviewer has a conflict at this time. Continue anyway?')) {
+        return;
+    }
+
+    const btn = document.getElementById('saveScheduleBtn');
+    const original = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Scheduling...';
+
+    try {
+        const token = await getToken();
+        const endpoint = isEdit ? API_BASE + '/interviews/' + id : API_BASE + '/interviews';
+        const method = isEdit ? 'PUT' : 'POST';
+
+        const res = await fetch(endpoint, {
+            method, headers: {...authHeaders(token), 'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+
+        if (!res.ok) throw new Error('Save failed');
+
+        showToast(isEdit ? 'Interview rescheduled' : 'Interview scheduled', 'success');
+        closeScheduleModal();
+        await loadInterviews();
+    } catch (e) {
+        console.error(e);
+        showToast('Failed to schedule interview', 'error');
+    } finally {
+        btn.disabled = false; btn.innerHTML = original;
+    }
+}
+
+async function checkInterviewerConflict(interviewerId, scheduledAt, duration) {
+    const start = new Date(scheduledAt);
+    const end = new Date(start.getTime() + duration * 60000);
+
+    return allInterviews.some(i =>
+        i.interviewerId === interviewerId &&
+        i.id !== document.getElementById('scheduleId').value &&
+        i.status === 'scheduled' &&
+        new Date(i.scheduledAt) < end &&
+        new Date(new Date(i.scheduledAt).getTime() + (i.duration || 60) * 60000) > start
+    );
+}
+
+async function checkConflicts() {
+    const interviewerId = document.getElementById('scheduleInterviewer').value;
+    const date = document.getElementById('scheduleDate').value;
+    const time = document.getElementById('scheduleTime').value;
+    const duration = parseInt(document.getElementById('scheduleDuration').value);
+
+    if (!interviewerId || !date || !time) return;
+
+    const scheduledAt = new Date(`${date}T${time}`).toISOString();
+    const hasConflict = await checkInterviewerConflict(interviewerId, scheduledAt, duration);
+
+    const timeInput = document.getElementById('scheduleTime');
+    if (hasConflict) {
+        timeInput.style.borderColor = 'var(--red)';
+        timeInput.style.boxShadow = '0 0 0 2px rgba(251,113,133,0.2)';
+    } else {
+        timeInput.style.borderColor = '';
+        timeInput.style.boxShadow = '';
+    }
+}
+
+function openEventDetail(id) {
+    const event = allInterviews.find(i => i.id === id);
+    if (!event) return;
+
+    selectedEvent = event;
+    document.getElementById('eventDetailTitle').textContent = `${event.candidateName || 'Candidate'} - ${formatType(event.type)}`;
+    document.getElementById('eventDetailBody').innerHTML = `
+        <div style="display:grid;gap:16px;">
+            <div style="padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;">
+                <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">CANDIDATE</div>
+                <div style="font-weight:700;font-size:16px;">${escapeHTML(event.candidateName || 'Unknown')}</div>
+                <div style="color:var(--muted);font-size:12px;margin-top:4px;">${escapeHTML(event.candidateEmail || '')}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div style="padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;">
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">DATE & TIME</div>
+                    <div style="font-weight:600;">${formatDateTime(event.scheduledAt)}</div>
+                    <div style="color:var(--muted);font-size:11px;margin-top:2px;">Duration: ${event.duration || 60} min</div>
+                    <div style="color:var(--muted);font-size:11px;margin-top:2px;">Timezone: ${event.timezone || 'UTC'}</div>
+                </div>
+                <div style="padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;">
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">INTERVIEW TYPE</div>
+                    <div style="font-weight:600;"><span class="event-type-badge type-${(event.type || 'technical').toLowerCase()}">${formatType(event.type)}</span></div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div style="padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;">
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">JOB</div>
+                    <div style="font-weight:600;">${escapeHTML(event.jobTitle || 'General')}</div>
+                </div>
+                <div style="padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;">
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">INTERVIEWER</div>
+                    <div style="font-weight:600;">${escapeHTML(event.interviewerName || 'TBD')}</div>
+                </div>
+            </div>
+            ${event.instructions ? `
+            <div style="padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;">
+                <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">INSTRUCTIONS</div>
+                <div style="white-space:pre-wrap;font-size:13px;line-height:1.5;">${escapeHTML(event.instructions)}</div>
+            </div>
+            ` : ''}
+            <div style="padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;">
+                <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">STATUS</div>
+                <div style="font-weight:600;"><span class="status-badge status-${(event.status||'scheduled').toLowerCase()}">${formatStatus(event.status)}</span></div>
+            </div>
+        </div>
+    `;
+    document.getElementById('eventDetailModal').classList.add('open');
+}
+
+function closeEventDetailModal() {
+    document.getElementById('eventDetailModal').classList.remove('open');
+    selectedEvent = null;
+}
+
+function rescheduleEvent() {
+    if (!selectedEvent) return;
+    closeEventDetailModal();
+    openScheduleModal();
+    document.getElementById('scheduleModalTitle').textContent = 'Reschedule Interview';
+    document.getElementById('scheduleId').value = selectedEvent.id;
+    document.getElementById('scheduleCandidate').value = selectedEvent.candidateId;
+    document.getElementById('scheduleJob').value = selectedEvent.jobId;
+    document.getElementById('scheduleInterviewer').value = selectedEvent.interviewerId;
+    document.getElementById('scheduleType').value = selectedEvent.type;
+    const dt = new Date(selectedEvent.scheduledAt);
+    document.getElementById('scheduleDate').value = dt.toISOString().split('T')[0];
+    document.getElementById('scheduleTime').value = dt.toTimeString().slice(0, 5);
+    document.getElementById('scheduleDuration').value = selectedEvent.duration || 60;
+    document.getElementById('scheduleTimezone').value = selectedEvent.timezone || 'UTC';
+    document.getElementById('scheduleInstructions').value = selectedEvent.instructions || '';
+}
+
+/* =====================================================
+   HELPERS
+   ===================================================== */
+
+async function getToken() {
+    if (auth && auth.currentUser) return await auth.currentUser.getIdToken();
+    return '';
+}
+
+function authHeaders(token) {
+    return {
+        'Authorization': 'Bearer ' + token,
+        'X-Organization-ID': window.HRAuth.getOrganizationId()
+    };
+}
+
+function escapeHTML(str) {if(!str)return'';return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
+function formatDate(iso) {if(!iso)return'—';return new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+function formatTime(iso) {if(!iso)return'—';return new Date(iso).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});}
+function formatMeridiem(iso) {if(!iso)return'';return new Date(iso).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true}).split(' ')[1];}
+function formatDateTime(iso) {if(!iso)return'—';return new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+function formatType(t) {const l={'hr':'HR Round','technical':'Technical','coding':'Coding','system':'System Design','behavioural':'Behavioural','managerial':'Managerial','final':'Final'};return l[t]||t;}
+function formatStatus(s) {const l={'scheduled':'Scheduled','confirmed':'Confirmed','completed':'Completed','cancelled':'Cancelled'};return l[s]||s;}
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+function showToast(msg,type='info'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+(type==='error'?'error':type==='success'?'success':'');setTimeout(()=>t.className='toast',3000);}
+</script>
+</body>
+</html>
