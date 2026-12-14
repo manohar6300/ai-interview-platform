@@ -31,35 +31,46 @@ let auth = null;
 
 function initializeFirebaseAdmin() {
     try {
-        // Check if already initialized
-        if (admin.apps.length > 0) {
-            admin.app();
-        } else {
-            // Use service account from environment variable
-            const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
-                ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
-                : require('./firebase-service-account.json');
+        const projectId = process.env.FIREBASE_PROJECT_ID;
+        const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
 
+        const privateKey = process.env.FIREBASE_PRIVATE_KEY
+            ?.replace(/\\n/g, "\n");
+
+        if (!projectId || !clientEmail || !privateKey) {
+            throw new Error(
+                "Missing Firebase Admin environment variables"
+            );
+        }
+
+        if (admin.apps.length === 0) {
             admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount),
-                projectId: serviceAccount.project_id
+                credential: admin.credential.cert({
+                    projectId,
+                    clientEmail,
+                    privateKey
+                }),
+                projectId
             });
         }
 
         db = admin.firestore();
         auth = admin.auth();
 
-        console.log('✅ Firebase Admin initialized');
+        console.log("Firebase Admin initialized successfully");
+
     } catch (error) {
-        console.error('❌ Firebase Admin initialization failed:', error.message);
-        // For development, use Firestore emulator or mock
-        if (process.env.NODE_ENV === 'development') {
-            console.log('⚠️ Running in development mode without Firebase Admin');
-        }
+        console.error(
+            "Firebase Admin initialization failed:",
+            error.message
+        );
+
+        throw error;
     }
 }
 
 initializeFirebaseAdmin();
+
 
 /* =====================================================
    AUTH MIDDLEWARE
